@@ -19,7 +19,6 @@ export default function RecuperarPassword() {
       return;
     }
 
-    // Simulamos el envío de correo de recuperación al sistema del CESFAM
     setEnviado(true);
   };
 
@@ -66,9 +65,9 @@ export default function RecuperarPassword() {
             <div className="space-y-6 text-center">
               <div className="p-6 bg-emerald-50 border border-emerald-200 rounded-2xl space-y-3">
                 <CheckCircle2 size={40} className="text-emerald-600 mx-auto" />
-                <h3 className="font-bold text-emerald-900 text-base">Solicitud Procesada</h3>
+                <h3 className="font-bold text-emerald-900 text-base">Protocolo de Restablecimiento</h3>
                 <p className="text-xs text-emerald-700 leading-relaxed">
-                  Si el RUT ingresado se encuentra registrado en el sistema, se han enviado las instrucciones de restablecimiento al correo institucional asociado.
+                  Por normativa de seguridad del CESFAM Santa Rosa, el restablecimiento de credenciales para el RUT <strong>{rut}</strong> debe ser autorizado directamente por el <strong>Gestor de Información</strong> o <strong>Subdirección</strong> en el módulo de Administración de Usuarios.
                 </p>
               </div>
               <button

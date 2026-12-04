@@ -44,7 +44,7 @@ class EvaluadorSeguroFormulas:
             'sqrt': math.sqrt,
             'ceil': math.ceil,
             'floor': math.floor,
-            'porcentaje': lambda n, d: ((n / d) * 100.0) if d else 0.0,
+            'porcentaje': lambda n, d: max(0.0, min(100.0, (n / d) * 100.0)) if d else 0.0,
             'tasa': lambda n, d, b=10000: ((n / d) * float(b)) if d else 0.0,
             'razon': lambda n, d: (n / d) if d else 0.0,
         }

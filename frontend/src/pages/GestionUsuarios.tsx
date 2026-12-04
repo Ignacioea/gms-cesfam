@@ -77,9 +77,13 @@ export default function GestionUsuarios() {
           rol: u.rol_detalle?.nombre_rol || 'Gestor',
           rol_id: u.rol || 3,
           estado: u.estado ? 'Activo' : 'Inactivo',
-          ultimoAcceso: u.last_login ? new Date(u.last_login).toLocaleString('es-CL') : 'Registrado recientemente',
-          ip: '127.0.0.1 (Local)',
-          dispositivo: 'Navegador Web / SES'
+          ultimoAcceso: u.last_login
+            ? new Date(u.last_login).toLocaleString('es-CL')
+            : 'Sin accesos registrados',
+          ip: u.ultima_ip || 'Sin registro de IP',
+          dispositivo: u.date_joined
+            ? `Alta: ${new Date(u.date_joined).toLocaleDateString('es-CL')}`
+            : 'Sin fecha de alta'
         }));
         setUsuarios(formateados);
       }

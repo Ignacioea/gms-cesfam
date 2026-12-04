@@ -193,3 +193,27 @@ class RegistrosViewSet(
 
 class CustomTokenObtainPairView(TokenObtainPairView):
     serializer_class = CustomTokenObtainPairSerializer
+
+    def post(self, request, *args, **kwargs):
+        response = super().post(request, *args, **kwargs)
+        if response.status_code == 200:
+            try:
+                user_info = response.data.get("usuario", {})
+                user_id = user_info.get("id")
+                user_obj = Usuario.objects.filter(id=user_id).select_related("rol").first() if user_id else None
+                if user_obj:
+                    Registros.objects.create(
+                        usuario=user_obj,
+                        accion="LOGIN",
+                        rol_usuario=getattr(getattr(user_obj, "rol", None), "nombre_rol", "Usuario"),
+                        tabla_afectada="Usuario",
+                        valor_nuevo={
+                            "rut": user_obj.rut,
+                            "nombres": user_obj.nombres,
+                            "apellidos": user_obj.apellidos,
+                        },
+                        ip_origen=request.META.get("REMOTE_ADDR", "127.0.0.1"),
+                    )
+            except Exception:
+                pass
+        return response

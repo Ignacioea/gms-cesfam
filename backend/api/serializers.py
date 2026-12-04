@@ -21,6 +21,7 @@ class RolSerializer(serializers.ModelSerializer):
 
 class UsuarioSerializer(serializers.ModelSerializer):
     rol_detalle = RolSerializer(source="rol", read_only=True)
+    ultima_ip = serializers.SerializerMethodField()
 
     class Meta:
         model = Usuario
@@ -33,11 +34,19 @@ class UsuarioSerializer(serializers.ModelSerializer):
             "estado",
             "rol",
             "rol_detalle",
+            "last_login",
+            "date_joined",
+            "ultima_ip",
             "password",
             ]
+        read_only_fields = ["last_login", "date_joined", "ultima_ip"]
         extra_kwargs = {
             "password": {"write_only": True, "required": False} # Evita exponer la clave y permite actualizar sin reingresarla
         }
+
+    def get_ultima_ip(self, obj):
+        ultimo_reg = Registros.objects.filter(usuario=obj).order_by("-fecha_hora").values_list("ip_origen", flat=True).first()
+        return ultimo_reg
 
     def create(self, validated_data):
         password = validated_data.pop("password", None)

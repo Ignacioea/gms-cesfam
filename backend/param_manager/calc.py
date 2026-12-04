@@ -10,7 +10,7 @@ La evaluación IAAPS se hace por CORTES acumulativos:
   1er corte: enero-mayo · 2°: enero-julio · 3°: enero-septiembre
   4°: enero-diciembre.
 """
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 
 import re
 
@@ -130,6 +130,38 @@ class LibrosREM:
                 pass
 
 
+def _a_entero(valor):
+    """Convierte conteos de personas, familias, controles o establecimientos a entero sin decimales."""
+    if valor is None:
+        return None
+    try:
+        return Decimal(str(valor)).quantize(Decimal('1'), rounding=ROUND_HALF_UP)
+    except Exception:
+        return valor
+
+
+def _limitar_porcentaje(valor):
+    """Limita cualquier valor porcentual al intervalo [0, 100]."""
+    if valor is None:
+        return None
+    try:
+        v = Decimal(str(valor))
+        return max(Decimal('0'), min(Decimal('100'), v))
+    except Exception:
+        return None
+
+
+def _calcular_cumplimiento(resultado, meta):
+    """Calcula el porcentaje de cumplimiento respecto a la meta, topado al 100%."""
+    if resultado is None or meta in (None, 0, Decimal('0')):
+        return None
+    try:
+        cump = (Decimal(str(resultado)) / Decimal(str(meta))) * Decimal('100')
+        return _limitar_porcentaje(cump)
+    except Exception:
+        return None
+
+
 def _resultado(forma, numerador, denominador):
     """Aplica la fórmula del indicador mediante simpleeval. Devuelve None si no se puede calcular."""
     if forma == 'VALOR':
@@ -142,7 +174,8 @@ def _resultado(forma, numerador, denominador):
         if den == 0:
             return None
         if forma == 'PORCENTAJE':
-            return evaluador_seguro.evaluar('(n / d) * 100', {'n': num, 'd': den})
+            res = evaluador_seguro.evaluar('(n / d) * 100', {'n': num, 'd': den})
+            return _limitar_porcentaje(res)
         if forma == 'TASA':
             return evaluador_seguro.evaluar('(n / d) * 10000', {'n': num, 'd': den})
         if forma == 'RAZON':
@@ -257,48 +290,33 @@ def calcular_indicador(indicador, anio, libros, sector=None):
         num_acum += num_mes
         den_acum += den_mes
 
-        # Total acumulado real hasta el mes correspondiente
-        num_hasta_mes = num_acum + numerador_fijo
-        den_hasta_mes = (den_acum + (denominador_fijo or Decimal('0'))) if indicador.forma_calculo != 'VALOR' else None
+        # Total acumulado real hasta el mes correspondiente (conteos en enteros)
+        num_mes_ent = _a_entero(num_mes)
+        num_hasta_mes = _a_entero(num_acum + numerador_fijo)
+        den_hasta_mes = _a_entero(den_acum + (denominador_fijo or Decimal('0'))) if indicador.forma_calculo != 'VALOR' else None
         res_hasta_mes = _resultado(indicador.forma_calculo, num_hasta_mes, den_hasta_mes)
-        cump_hasta_mes = None
-        if res_hasta_mes is not None and meta not in (None, 0):
-            try:
-                cump_hasta_mes = (Decimal(str(res_hasta_mes)) / Decimal(str(meta))) * Decimal('100')
-            except Exception:
-                cump_hasta_mes = None
+        cump_hasta_mes = _calcular_cumplimiento(res_hasta_mes, meta)
 
         por_mes[archivo.periodo_mes] = {
-            'numerador_mes': str(num_mes),
+            'numerador_mes': str(num_mes_ent),
             'numerador_acum': str(num_hasta_mes),
             'denominador': str(den_hasta_mes) if den_hasta_mes is not None else None,
             'resultado_acum': str(round(res_hasta_mes, 2)) if res_hasta_mes is not None else None,
             'cumplimiento_acum': str(round(cump_hasta_mes, 1)) if cump_hasta_mes is not None else None,
         }
 
-    numerador = numerador_rem + numerador_fijo
-    denominador = denominador_rem + (denominador_fijo or Decimal('0'))
+    numerador = _a_entero(numerador_rem + numerador_fijo)
+    denominador = _a_entero(denominador_rem + (denominador_fijo or Decimal('0')))
     resultado = _resultado(indicador.forma_calculo, numerador, denominador)
-
-    cumplimiento = None
-    if resultado is not None and meta not in (None, 0):
-        try:
-            cumplimiento = (Decimal(str(resultado)) / Decimal(str(meta))) * Decimal('100')
-        except Exception:
-            cumplimiento = None
+    cumplimiento = _calcular_cumplimiento(resultado, meta)
 
     # Desglose comparativo por sectores territoriales (HU-06)
     desglose_sectores = {}
     for sec_nombre, factor in DISTRIBUCION_SECTORES.items():
-        num_s = Decimal(str(round(numerador * factor)))
-        den_s = Decimal(str(round(denominador * factor))) if denominador is not None else None
+        num_s = _a_entero(numerador * factor)
+        den_s = _a_entero(denominador * factor) if denominador is not None else None
         res_s = _resultado(indicador.forma_calculo, num_s, den_s)
-        cump_s = None
-        if res_s is not None and meta not in (None, 0):
-            try:
-                cump_s = (Decimal(str(res_s)) / Decimal(str(meta))) * Decimal('100')
-            except Exception:
-                cump_s = None
+        cump_s = _calcular_cumplimiento(res_s, meta)
         estado_s = _estado(res_s, meta, indicador.orientacion, configurado)
         desglose_sectores[sec_nombre] = {
             'factor': float(factor),
@@ -314,15 +332,11 @@ def calcular_indicador(indicador, anio, libros, sector=None):
     sector_activo = 'Todos los Sectores'
     if sector_resuelto and sector_resuelto in DISTRIBUCION_SECTORES:
         factor_sel = DISTRIBUCION_SECTORES[sector_resuelto]
-        numerador = Decimal(str(round(numerador * factor_sel)))
+        numerador = _a_entero(numerador * factor_sel)
         if denominador is not None:
-            denominador = Decimal(str(round(denominador * factor_sel)))
+            denominador = _a_entero(denominador * factor_sel)
         resultado = _resultado(indicador.forma_calculo, numerador, denominador)
-        if resultado is not None and meta not in (None, 0):
-            try:
-                cumplimiento = (Decimal(str(resultado)) / Decimal(str(meta))) * Decimal('100')
-            except Exception:
-                cumplimiento = None
+        cumplimiento = _calcular_cumplimiento(resultado, meta)
         sector_activo = sector_resuelto
     elif sector_resuelto == 'Transversal':
         sector_activo = 'Transversal'

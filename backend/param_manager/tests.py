@@ -435,6 +435,59 @@ class EvaluadorSeguroTestCase(TestCase):
         self.assertEqual(res_put.status_code, 200)
         self.assertEqual(res_put.json()['status'], 'success')
 
+    def test_limite_porcentajes_maximo_100(self):
+        """
+        Verifica que todos los porcentajes (resultado PORCENTAJE, cumplimiento_pct,
+        progreso mensual, desglose por sectores y función porcentaje) no sobrepasen 100%.
+        """
+        import io
+        import openpyxl
+        from django.core.files.base import ContentFile
+        from rem_manager.models import RemArchivo
+        from .models import Programa, Meta, Indicador, ComponenteDato, MetaValor
+        from .calc import LibrosREM, calcular_indicador, _calcular_cumplimiento
+
+        # 1. Evaluador seguro función porcentaje y _resultado
+        self.assertEqual(self.evaluador.evaluar('porcentaje(n, d)', {'n': 150, 'd': 100}), Decimal('100.0'))
+        self.assertEqual(_resultado('PORCENTAJE', 250, 100), Decimal('100'))
+        self.assertEqual(_calcular_cumplimiento(Decimal('95'), Decimal('50')), Decimal('100'))
+
+        # 2. Indicador con numerador > denominador y resultado > meta
+        wb = openpyxl.Workbook()
+        ws = wb.active
+        ws.title = 'A09'
+        ws['D12'] = 5000
+        buf = io.BytesIO()
+        wb.save(buf)
+        buf.seek(0)
+
+        RemArchivo.objects.create(
+            archivo_nombre='REM_Cap_Test.xlsx',
+            archivo=ContentFile(buf.getvalue(), name='REM_Cap_Test.xlsx'),
+            periodo_year=2026,
+            periodo_mes=1,
+            estado=RemArchivo.Estado.VALIDO,
+        )
+
+        prog = Programa.objects.create(nombre='Prog Cap Test')
+        meta = Meta.objects.create(codigo='M-CAP-1', nombre='Meta Cap', programa=prog, seccion='PRODUCCION')
+        ind = Indicador.objects.create(codigo='IND-CAP-1', nombre='Ind Cap', meta=meta, forma_calculo='PORCENTAJE')
+        MetaValor.objects.create(indicador=ind, anio=2026, valor=Decimal('60.0'))
+        ComponenteDato.objects.create(indicador=ind, tipo='NUMERADOR', origen='REM', rem_hoja='A09', rem_celda='D12', activo=True)
+        ComponenteDato.objects.create(indicador=ind, tipo='DENOMINADOR', origen='VALOR_FIJO', valor_fijo=Decimal('1000.00'), activo=True)
+
+        libros = LibrosREM(2026, hasta_mes=1)
+        res = calcular_indicador(ind, 2026, libros)
+        libros.cerrar()
+
+        self.assertEqual(res['resultado'], Decimal('100'))
+        self.assertEqual(res['cumplimiento_pct'], Decimal('100'))
+        self.assertEqual(res['estado'], 'CUMPLE')
+        self.assertLessEqual(Decimal(res['por_mes'][1]['cumplimiento_acum']), Decimal('100'))
+        for datos_sec in res['desglose_sectores'].values():
+            self.assertLessEqual(Decimal(datos_sec['cumplimiento_pct']), Decimal('100'))
+            self.assertLessEqual(Decimal(datos_sec['resultado']), Decimal('100'))
+
 
 
 

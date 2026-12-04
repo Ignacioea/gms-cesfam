@@ -76,16 +76,16 @@ export default function CargaYParametrizacionRem() {
   const [actualizadoEn, setActualizadoEn] = useState('');
 
   const [poblacion, setPoblacion] = useState({
-    poblacion_total: '28500',
-    mujeres_20_64: '5226',
-    hombres_20_64: '4800',
-    adultos_mayores_65: '3200',
-    mujeres_25_64_pap: '5393',
-    ninos_12_23_meses: '350',
-    adolescentes_10_19: '2100',
-    prevalencia_dm2: '2280',
-    prevalencia_hta: '4200',
-    ninos_menores_3_caries: '480',
+    poblacion_total: '',
+    mujeres_20_64: '',
+    hombres_20_64: '',
+    adultos_mayores_65: '',
+    mujeres_25_64_pap: '',
+    ninos_12_23_meses: '',
+    adolescentes_10_19: '',
+    prevalencia_dm2: '',
+    prevalencia_hta: '',
+    ninos_menores_3_caries: '',
   });
 
   const [denominadores, setDenominadores] = useState<DenominadorInfo[]>([]);
@@ -135,6 +135,12 @@ export default function CargaYParametrizacionRem() {
   const mutacionPoblacion = useMutacionPoblacion();
   const mutacionUploadRem = useMutacionUploadRem();
 
+  const aEnteroStr = (val: any): string => {
+    if (val === null || val === undefined || val === '') return '';
+    const num = Number(val);
+    return isNaN(num) ? '' : String(Math.round(num));
+  };
+
   // Cargar datos de población y denominadores
   const cargarPoblacion = async (anio: string) => {
     setCargandoPoblacion(true);
@@ -142,24 +148,20 @@ export default function CargaYParametrizacionRem() {
     try {
       const res = await api.get('param/poblacion/', { params: { anio } });
       if (res.data) {
-        if (res.data.poblacion) {
-          setPoblacion(res.data.poblacion);
-          setActualizadoEn(res.data.poblacion.actualizado_en || '');
-        } else {
-          setPoblacion({
-            poblacion_total: res.data.poblacion_total || '28500',
-            mujeres_20_64: res.data.mujeres_20_64 || '5226',
-            hombres_20_64: res.data.hombres_20_64 || '4800',
-            adultos_mayores_65: res.data.adultos_mayores_65 || '3200',
-            mujeres_25_64_pap: res.data.mujeres_25_64_pap || '5393',
-            ninos_12_23_meses: res.data.ninos_12_23_meses || '350',
-            adolescentes_10_19: res.data.adolescentes_10_19 || '2100',
-            prevalencia_dm2: res.data.prevalencia_dm2 || '2280',
-            prevalencia_hta: res.data.prevalencia_hta || '4200',
-            ninos_menores_3_caries: res.data.ninos_menores_3_caries || '480',
-          });
-          setActualizadoEn(res.data.actualizado_en || '');
-        }
+        const src = res.data.poblacion || res.data;
+        setPoblacion({
+          poblacion_total: aEnteroStr(src.poblacion_total),
+          mujeres_20_64: aEnteroStr(src.mujeres_20_64),
+          hombres_20_64: aEnteroStr(src.hombres_20_64),
+          adultos_mayores_65: aEnteroStr(src.adultos_mayores_65),
+          mujeres_25_64_pap: aEnteroStr(src.mujeres_25_64_pap),
+          ninos_12_23_meses: aEnteroStr(src.ninos_12_23_meses),
+          adolescentes_10_19: aEnteroStr(src.adolescentes_10_19),
+          prevalencia_dm2: aEnteroStr(src.prevalencia_dm2),
+          prevalencia_hta: aEnteroStr(src.prevalencia_hta),
+          ninos_menores_3_caries: aEnteroStr(src.ninos_menores_3_caries),
+        });
+        setActualizadoEn(src.actualizado_en || '');
         if (res.data.denominadores) {
           setDenominadores(res.data.denominadores);
         }
@@ -192,9 +194,10 @@ export default function CargaYParametrizacionRem() {
     cargarMetasYCeldas(anioPoblacion);
   }, [anioPoblacion]);
 
-  // Manejo de población
+  // Manejo de población (solo números enteros)
   const handlePoblacionChange = (campo: string, valor: string) => {
-    setPoblacion(prev => ({ ...prev, [campo]: valor }));
+    const soloEnteros = valor.replace(/[^\d]/g, '');
+    setPoblacion(prev => ({ ...prev, [campo]: soloEnteros }));
     setExitoPoblacion('');
   };
 
@@ -464,6 +467,8 @@ export default function CargaYParametrizacionRem() {
                     <div className="relative">
                       <input
                         type="number"
+                        step="1"
+                        min="0"
                         value={poblacion.poblacion_total}
                         onChange={(e) => handlePoblacionChange('poblacion_total', e.target.value)}
                         className="w-full rounded-xl border border-slate-200 bg-slate-50/50 p-2.5 font-bold text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white transition"
@@ -481,6 +486,8 @@ export default function CargaYParametrizacionRem() {
                     <div className="relative">
                       <input
                         type="number"
+                        step="1"
+                        min="0"
                         value={poblacion.mujeres_20_64}
                         onChange={(e) => handlePoblacionChange('mujeres_20_64', e.target.value)}
                         className="w-full rounded-xl border border-slate-200 bg-slate-50/50 p-2.5 font-bold text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white transition"
@@ -498,6 +505,8 @@ export default function CargaYParametrizacionRem() {
                     <div className="relative">
                       <input
                         type="number"
+                        step="1"
+                        min="0"
                         value={poblacion.hombres_20_64}
                         onChange={(e) => handlePoblacionChange('hombres_20_64', e.target.value)}
                         className="w-full rounded-xl border border-slate-200 bg-slate-50/50 p-2.5 font-bold text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white transition"
@@ -515,6 +524,8 @@ export default function CargaYParametrizacionRem() {
                     <div className="relative">
                       <input
                         type="number"
+                        step="1"
+                        min="0"
                         value={poblacion.adultos_mayores_65}
                         onChange={(e) => handlePoblacionChange('adultos_mayores_65', e.target.value)}
                         className="w-full rounded-xl border border-slate-200 bg-slate-50/50 p-2.5 font-bold text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white transition"
@@ -543,6 +554,8 @@ export default function CargaYParametrizacionRem() {
                     <div className="relative">
                       <input
                         type="number"
+                        step="1"
+                        min="0"
                         value={poblacion.mujeres_25_64_pap}
                         onChange={(e) => handlePoblacionChange('mujeres_25_64_pap', e.target.value)}
                         className="w-full rounded-xl border border-slate-200 bg-slate-50/50 p-2.5 font-bold text-slate-900 focus:outline-none focus:border-emerald-600 focus:bg-white transition"
@@ -560,6 +573,8 @@ export default function CargaYParametrizacionRem() {
                     <div className="relative">
                       <input
                         type="number"
+                        step="1"
+                        min="0"
                         value={poblacion.ninos_12_23_meses}
                         onChange={(e) => handlePoblacionChange('ninos_12_23_meses', e.target.value)}
                         className="w-full rounded-xl border border-slate-200 bg-slate-50/50 p-2.5 font-bold text-slate-900 focus:outline-none focus:border-emerald-600 focus:bg-white transition"
@@ -577,6 +592,8 @@ export default function CargaYParametrizacionRem() {
                     <div className="relative">
                       <input
                         type="number"
+                        step="1"
+                        min="0"
                         value={poblacion.adolescentes_10_19}
                         onChange={(e) => handlePoblacionChange('adolescentes_10_19', e.target.value)}
                         className="w-full rounded-xl border border-slate-200 bg-slate-50/50 p-2.5 font-bold text-slate-900 focus:outline-none focus:border-emerald-600 focus:bg-white transition"
@@ -594,6 +611,8 @@ export default function CargaYParametrizacionRem() {
                     <div className="relative">
                       <input
                         type="number"
+                        step="1"
+                        min="0"
                         value={poblacion.ninos_menores_3_caries}
                         onChange={(e) => handlePoblacionChange('ninos_menores_3_caries', e.target.value)}
                         className="w-full rounded-xl border border-slate-200 bg-slate-50/50 p-2.5 font-bold text-slate-900 focus:outline-none focus:border-emerald-600 focus:bg-white transition"
@@ -623,6 +642,8 @@ export default function CargaYParametrizacionRem() {
                       <div className="relative">
                         <input
                           type="number"
+                          step="1"
+                          min="0"
                           value={poblacion.prevalencia_dm2}
                           onChange={(e) => handlePoblacionChange('prevalencia_dm2', e.target.value)}
                           className="w-full rounded-xl border border-slate-200 bg-slate-50/50 p-2.5 font-bold text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition"
@@ -640,6 +661,8 @@ export default function CargaYParametrizacionRem() {
                       <div className="relative">
                         <input
                           type="number"
+                          step="1"
+                          min="0"
                           value={poblacion.prevalencia_hta}
                           onChange={(e) => handlePoblacionChange('prevalencia_hta', e.target.value)}
                           className="w-full rounded-xl border border-slate-200 bg-slate-50/50 p-2.5 font-bold text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition"
@@ -724,7 +747,7 @@ export default function CargaYParametrizacionRem() {
                           {d.descripcion}
                         </td>
                         <td className="py-3 px-4 font-black text-blue-950 tabular-nums text-right text-sm">
-                          {d.valor ? Number(d.valor).toLocaleString('es-CL') : '—'}
+                          {d.valor ? Math.round(Number(d.valor)).toLocaleString('es-CL') : '—'}
                         </td>
                         <td className="py-3 px-4 text-center">
                           <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">

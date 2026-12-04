@@ -72,14 +72,14 @@ function BadgeEstado({ estado }: { estado: string }) {
 
 function BarraCumplimiento({ pct }: { pct: number | null }) {
   if (pct === null) return <span className="text-slate-300">—</span>;
-  const ancho = Math.min(100, Math.max(0, pct));
-  const color = pct >= 100 ? 'bg-emerald-500' : pct >= 80 ? 'bg-amber-400' : 'bg-rose-500';
+  const pctLimitado = Math.min(100, Math.max(0, pct));
+  const color = pctLimitado >= 100 ? 'bg-emerald-500' : pctLimitado >= 80 ? 'bg-amber-400' : 'bg-rose-500';
   return (
     <div className="flex items-center gap-2 min-w-[140px]">
       <div className="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden">
-        <div className={`h-full rounded-full ${color}`} style={{ width: `${ancho}%` }} />
+        <div className={`h-full rounded-full ${color}`} style={{ width: `${pctLimitado}%` }} />
       </div>
-      <span className="text-xs font-black text-slate-700 tabular-nums w-12 text-right">{pct.toFixed(0)}%</span>
+      <span className="text-xs font-black text-slate-700 tabular-nums w-12 text-right">{pctLimitado.toFixed(0)}%</span>
     </div>
   );
 }
@@ -337,12 +337,12 @@ export default function Cumplimiento({ titulo = 'Reportes de Cumplimiento', comp
                       </td>
                       <td className="py-3 px-4 text-xs text-slate-600 font-medium tabular-nums whitespace-nowrap">
                         {r.estado === 'SIN_CONFIGURAR' ? '—'
-                          : `${r.numerador}${r.denominador !== null ? ` / ${r.denominador}` : ''}`}
+                          : `${Math.round(Number(r.numerador)).toLocaleString('es-CL')}${r.denominador !== null ? ` / ${Math.round(Number(r.denominador)).toLocaleString('es-CL')}` : ''}`}
                       </td>
                       <td className="py-3 px-4 font-bold text-slate-700 tabular-nums">{r.meta_valor ?? '—'}</td>
                       <td className="py-3 px-4 font-black text-blue-950 tabular-nums">
                         {r.resultado !== null
-                          ? `${r.resultado}${r.forma_calculo === 'PORCENTAJE' ? '%' : ''}`
+                          ? `${r.forma_calculo === 'PORCENTAJE' ? Math.min(100, Math.max(0, parseFloat(r.resultado))) : r.resultado}${r.forma_calculo === 'PORCENTAJE' ? '%' : ''}`
                           : '—'}
                       </td>
                       <td className="py-3 px-4"><BarraCumplimiento {...(r.cumplimiento_pct !== null ? { pct: parseFloat(r.cumplimiento_pct) } : { pct: null })} /></td>

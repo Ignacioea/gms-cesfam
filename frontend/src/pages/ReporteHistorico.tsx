@@ -83,17 +83,22 @@ export default function ReporteHistorico() {
           }
         });
         if (resComp.data && Array.isArray(resComp.data.resultados) && resComp.data.resultados.length > 0) {
-          const items: ItemComparativo[] = resComp.data.resultados.map((r: any) => ({
-            codigo: r.codigo,
-            nombre: r.nombre,
-            meta_codigo: r.meta_codigo,
-            seccion: r.seccion,
-            programa: r.programa || 'Transversal',
-            pctBase: r.pct_base,
-            pctActual: r.pct_evaluacion,
-            delta: r.delta,
-            estadoTendencia: r.tendencia as 'MEJORA' | 'DESCENSO' | 'ESTABLE'
-          }));
+          const items: ItemComparativo[] = resComp.data.resultados.map((r: any) => {
+            const pctB = Math.min(100, Math.max(0, Number(r.pct_base) || 0));
+            const pctAct = Math.min(100, Math.max(0, Number(r.pct_evaluacion) || 0));
+            const delta = Math.round((pctAct - pctB) * 10) / 10;
+            return {
+              codigo: r.codigo,
+              nombre: r.nombre,
+              meta_codigo: r.meta_codigo,
+              seccion: r.seccion,
+              programa: r.programa || 'Transversal',
+              pctBase: pctB,
+              pctActual: pctAct,
+              delta,
+              estadoTendencia: r.tendencia as 'MEJORA' | 'DESCENSO' | 'ESTABLE'
+            };
+          });
           setItemsComparativos(items);
           return;
         }
@@ -126,10 +131,10 @@ export default function ReporteHistorico() {
         datosBaseMap = {};
       }
 
-      // Comparativo histórico 100% real derivado de planillas REM y base de datos
+      // Comparativo histórico 100% real derivado de planillas REM y base de datos (topado al 100%)
       const items: ItemComparativo[] = datosActuales.map((item) => {
-        const pctAct = item.cumplimiento_pct ? parseFloat(item.cumplimiento_pct) : 0;
-        const pctB = datosBaseMap[item.codigo] !== undefined ? datosBaseMap[item.codigo] : 0;
+        const pctAct = item.cumplimiento_pct ? Math.min(100, Math.max(0, parseFloat(item.cumplimiento_pct))) : 0;
+        const pctB = datosBaseMap[item.codigo] !== undefined ? Math.min(100, Math.max(0, datosBaseMap[item.codigo])) : 0;
         const delta = Math.round((pctAct - pctB) * 10) / 10;
         const estadoTendencia: 'MEJORA' | 'DESCENSO' | 'ESTABLE' = 
           delta > 0.5 ? 'MEJORA' : delta < -0.5 ? 'DESCENSO' : 'ESTABLE';

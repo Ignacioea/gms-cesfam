@@ -91,14 +91,21 @@ export default function ModalDetalleIndicador({ isOpen, onClose, indicador }: De
   const badgeInfo = getBadgeEstado(indicador.estado);
   const IconoEstado = badgeInfo.icono;
 
-  const pctNum = indicador.cumplimiento_pct ? parseFloat(indicador.cumplimiento_pct) : null;
+  const limitarPct = (val: number) => Math.min(100, Math.max(0, val));
+  const formatearEntero = (val: string | number | null | undefined): string => {
+    if (val === null || val === undefined || val === '' || val === '—') return '—';
+    const num = typeof val === 'number' ? val : parseFloat(String(val));
+    return isNaN(num) ? String(val) : Math.round(num).toLocaleString('es-CL');
+  };
+
+  const pctNum = indicador.cumplimiento_pct ? limitarPct(parseFloat(indicador.cumplimiento_pct)) : null;
   const numTotal = parseFloat(indicador.numerador || '0') || 0;
   const denTotal = indicador.denominador ? (parseFloat(indicador.denominador) || 0) : null;
 
   // Extraer desglose mensual real registrado en las planillas REM
   const mesesConDatos = (indicador.meses_con_datos && indicador.meses_con_datos.length > 0)
     ? indicador.meses_con_datos
-    : [1, 2, 3, 4, 5, 6];
+    : [];
 
   const desgloseMensual = mesesConDatos.map((mesNum) => {
     const mesIdx = mesNum - 1;
@@ -110,7 +117,7 @@ export default function ModalDetalleIndicador({ isOpen, onClose, indicador }: De
       const numAcum = datosMes.numerador_acum !== undefined ? parseFloat(datosMes.numerador_acum) : numMes;
       const denMes = datosMes.denominador !== null && datosMes.denominador !== undefined ? parseFloat(datosMes.denominador) : null;
       const pctAcum = datosMes.cumplimiento_acum !== null && datosMes.cumplimiento_acum !== undefined
-        ? parseFloat(datosMes.cumplimiento_acum)
+        ? limitarPct(parseFloat(datosMes.cumplimiento_acum))
         : null;
 
       return {
@@ -131,15 +138,10 @@ export default function ModalDetalleIndicador({ isOpen, onClose, indicador }: De
     };
   });
 
-  // Lista de sectores disponibles
-  const sectores: Array<[string, any]> = indicador.desglose_sectores && Object.keys(indicador.desglose_sectores).length > 0
+  // Lista de sectores reales entregados por el motor de cálculo
+  const sectores: Array<[string, any]> = indicador.desglose_sectores
     ? Object.entries(indicador.desglose_sectores)
-    : [
-        ['Sector Norte (Azul)', { factor: 0.35, numerador: String(Math.round(numTotal * 0.35)), denominador: denTotal ? String(Math.round(denTotal * 0.35)) : null, resultado: indicador.resultado, cumplimiento_pct: indicador.cumplimiento_pct, estado: indicador.estado }],
-        ['Sector Sur (Verde)', { factor: 0.35, numerador: String(Math.round(numTotal * 0.35)), denominador: denTotal ? String(Math.round(denTotal * 0.35)) : null, resultado: indicador.resultado, cumplimiento_pct: indicador.cumplimiento_pct, estado: indicador.estado }],
-        ['Sector Oriente (Rojo)', { factor: 0.20, numerador: String(Math.round(numTotal * 0.20)), denominador: denTotal ? String(Math.round(denTotal * 0.20)) : null, resultado: indicador.resultado, cumplimiento_pct: indicador.cumplimiento_pct, estado: indicador.estado }],
-        ['Transversal', { factor: 0.10, numerador: String(Math.round(numTotal * 0.10)), denominador: denTotal ? String(Math.round(denTotal * 0.10)) : null, resultado: indicador.resultado, cumplimiento_pct: indicador.cumplimiento_pct, estado: indicador.estado }]
-      ];
+    : [];
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto animate-in fade-in duration-200">
@@ -245,7 +247,9 @@ export default function ModalDetalleIndicador({ isOpen, onClose, indicador }: De
                 <Activity size={16} className="text-indigo-600" />
               </div>
               <p className="text-2xl font-black text-blue-950 tabular-nums">
-                {indicador.resultado !== null ? `${indicador.resultado}${indicador.forma_calculo === 'PORCENTAJE' ? '%' : ''}` : '—'}
+                {indicador.resultado !== null && indicador.resultado !== undefined
+                  ? `${indicador.forma_calculo === 'PORCENTAJE' ? limitarPct(parseFloat(indicador.resultado)) : indicador.resultado}${indicador.forma_calculo === 'PORCENTAJE' ? '%' : ''}`
+                  : '—'}
               </p>
               <span className="text-[11px] text-slate-400 font-medium block">
                 Valor alcanzado actual
@@ -324,7 +328,7 @@ export default function ModalDetalleIndicador({ isOpen, onClose, indicador }: De
                 </div>
                 <div className="bg-white p-3 rounded-xl border border-blue-100/80 shadow-xs">
                   <span className="text-2xl font-black text-blue-950 block tabular-nums">
-                    {indicador.numerador || '0'}
+                    {indicador.numerador ? formatearEntero(indicador.numerador) : '0'}
                   </span>
                   <span className="text-[11px] text-slate-500 font-medium">
                     Conteo consolidado extraído de planillas REM Serie A
@@ -344,7 +348,7 @@ export default function ModalDetalleIndicador({ isOpen, onClose, indicador }: De
                 </div>
                 <div className="bg-white p-3 rounded-xl border border-slate-200/80 shadow-xs">
                   <span className="text-2xl font-black text-slate-900 block tabular-nums">
-                    {indicador.denominador !== null && indicador.denominador !== undefined ? indicador.denominador : '—'}
+                    {indicador.denominador !== null && indicador.denominador !== undefined ? formatearEntero(indicador.denominador) : '—'}
                   </span>
                   <span className="text-[11px] text-slate-500 font-medium">
                     {indicador.denominador !== null && indicador.denominador !== undefined
@@ -404,6 +408,7 @@ export default function ModalDetalleIndicador({ isOpen, onClose, indicador }: De
 
             {/* CONTENIDO PESTAÑA 1: DESGLOSE POR SECTOR */}
             {vistaActiva === 'sectores' && (
+              sectores.length > 0 ? (
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
@@ -418,7 +423,7 @@ export default function ModalDetalleIndicador({ isOpen, onClose, indicador }: De
                   </thead>
                   <tbody className="divide-y divide-slate-100 font-semibold">
                     {sectores.map(([nombreSec, datos]: [string, any]) => {
-                      const pctSec = datos.cumplimiento_pct ? parseFloat(datos.cumplimiento_pct) : null;
+                      const pctSec = datos.cumplimiento_pct ? limitarPct(parseFloat(datos.cumplimiento_pct)) : null;
                       return (
                         <tr key={nombreSec} className="hover:bg-blue-50/30 transition">
                           <td className="py-3 px-4 font-bold text-slate-800 flex items-center gap-2">
@@ -429,10 +434,10 @@ export default function ModalDetalleIndicador({ isOpen, onClose, indicador }: De
                             {datos.factor ? `${(datos.factor * 100).toFixed(0)}%` : '—'}
                           </td>
                           <td className="py-3 px-4 text-right text-blue-950 font-bold tabular-nums">
-                            {datos.numerador || '0'}
+                            {datos.numerador ? formatearEntero(datos.numerador) : '0'}
                           </td>
                           <td className="py-3 px-4 text-right text-slate-600 tabular-nums">
-                            {datos.denominador ?? '—'}
+                            {datos.denominador !== null && datos.denominador !== undefined ? formatearEntero(datos.denominador) : '—'}
                           </td>
                           <td className="py-3 px-4 text-right font-black tabular-nums">
                             {pctSec !== null ? (
@@ -462,10 +467,16 @@ export default function ModalDetalleIndicador({ isOpen, onClose, indicador }: De
                   </tbody>
                 </table>
               </div>
+              ) : (
+                <div className="p-6 text-center text-xs text-slate-500 font-medium">
+                  No existe desglose territorial disponible desde el motor de cálculo para este indicador.
+                </div>
+              )
             )}
 
             {/* CONTENIDO PESTAÑA 2: PROGRESIÓN MENSUAL */}
             {vistaActiva === 'mensual' && (
+              desgloseMensual.length > 0 ? (
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
@@ -486,13 +497,13 @@ export default function ModalDetalleIndicador({ isOpen, onClose, indicador }: De
                           <span>{m.mes}</span>
                         </td>
                         <td className="py-3 px-4 text-right text-slate-600 tabular-nums">
-                          {m.numMes}
+                          {formatearEntero(m.numMes)}
                         </td>
                         <td className="py-3 px-4 text-right text-slate-900 tabular-nums font-bold">
-                          {m.numAcum}
+                          {formatearEntero(m.numAcum)}
                         </td>
                         <td className="py-3 px-4 text-right text-slate-600 tabular-nums">
-                          {m.den}
+                          {formatearEntero(m.den)}
                         </td>
                         <td className="py-3 px-4 text-right font-black tabular-nums">
                           {m.pct !== null ? (
@@ -521,6 +532,11 @@ export default function ModalDetalleIndicador({ isOpen, onClose, indicador }: De
                   </tbody>
                 </table>
               </div>
+              ) : (
+                <div className="p-6 text-center text-xs text-slate-500 font-medium">
+                  No existen planillas REM cargadas para el período consultado.
+                </div>
+              )
             )}
 
           </div>

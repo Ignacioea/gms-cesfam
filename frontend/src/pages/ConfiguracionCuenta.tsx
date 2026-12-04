@@ -24,10 +24,10 @@ interface DatosUsuario {
 }
 
 export default function ConfiguracionCuenta() {
-  const userRut = localStorage.getItem('user_rut') || '11111111-1';
-  const initialName = localStorage.getItem('user_name') || 'Carmen Valdés';
-  const rawRole = localStorage.getItem('user_role') || 'Directora';
-  const userRole = (!rawRole || !isNaN(Number(rawRole))) ? 'Directora' : rawRole;
+  const userRut = localStorage.getItem('user_rut') || '';
+  const initialName = localStorage.getItem('user_name') || '';
+  const rawRole = localStorage.getItem('user_role') || '';
+  const userRole = (!rawRole || !isNaN(Number(rawRole))) ? '' : rawRole;
 
   // Estados de perfil
   const [nombres, setNombres] = useState('');
@@ -78,13 +78,10 @@ export default function ConfiguracionCuenta() {
       }
       localStorage.setItem('user_name', `${data.nombres || ''} ${data.apellidos || ''}`.trim() || initialName);
     } catch {
-      // Fallback a valores por defecto si ocurre desconexión o falta token
-      const partes = initialName.split(' ');
-      setNombres(partes[0] || initialName);
-      setApellidos(partes.slice(1).join(' ') || '');
-      setEmail(localStorage.getItem('user_email') || 'carmen.valdes@salud.cl');
-      setRolNombre(userRole);
-      setRolDescripcion('Usuario autorizado del CESFAM Santa Rosa');
+      setMensaje({
+        texto: 'No se pudieron obtener los datos reales de su cuenta desde el servidor.',
+        tipo: 'error'
+      });
     } finally {
       setCargandoDatos(false);
     }

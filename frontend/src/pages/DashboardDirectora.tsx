@@ -77,24 +77,26 @@ export default function DashboardDirectora() {
   // CÁLCULOS DEL SEMÁFORO CON DATOS REALES
   // ==========================================
 
+  const limitarPct = (val: number) => Math.min(100, Math.max(0, val));
+
   // 1. Indicadores IAAPS (RISS + PRODUCCION + IMPACTO)
   const indicadoresIAAPS = resultados.filter(
     (r) => r.seccion === 'RISS' || r.seccion === 'PRODUCCION' || r.seccion === 'IMPACTO'
   );
   const pctsIAAPS = indicadoresIAAPS
-    .map((r) => r.cumplimiento_pct ? parseFloat(r.cumplimiento_pct) : null)
+    .map((r) => r.cumplimiento_pct ? limitarPct(parseFloat(r.cumplimiento_pct)) : null)
     .filter((v): v is number => v !== null && !isNaN(v));
   const promedioIAAPS = pctsIAAPS.length > 0
-    ? (pctsIAAPS.reduce((acc, val) => acc + val, 0) / pctsIAAPS.length)
+    ? limitarPct(pctsIAAPS.reduce((acc, val) => acc + val, 0) / pctsIAAPS.length)
     : 0;
 
   // 2. Indicadores Ley 19.813 / Metas Sanitarias Comunales (COMUNAL)
   const indicadoresLey = resultados.filter((r) => r.seccion === 'COMUNAL');
   const pctsLey = indicadoresLey
-    .map((r) => r.cumplimiento_pct ? parseFloat(r.cumplimiento_pct) : null)
+    .map((r) => r.cumplimiento_pct ? limitarPct(parseFloat(r.cumplimiento_pct)) : null)
     .filter((v): v is number => v !== null && !isNaN(v));
   const promedioLey = pctsLey.length > 0
-    ? (pctsLey.reduce((acc, val) => acc + val, 0) / pctsLey.length)
+    ? limitarPct(pctsLey.reduce((acc, val) => acc + val, 0) / pctsLey.length)
     : 0;
 
   // 3. Proyección de Bonificación de Desempeño Colectivo (Ley 19.813)
@@ -157,11 +159,11 @@ export default function DashboardDirectora() {
       (r) => r.programa === p.nombre || (r.meta_nombre && r.meta_nombre.toLowerCase().includes(p.nombre.toLowerCase()))
     );
     const pcts = indsProg
-      .map((r) => r.cumplimiento_pct ? parseFloat(r.cumplimiento_pct) : null)
+      .map((r) => r.cumplimiento_pct ? limitarPct(parseFloat(r.cumplimiento_pct)) : null)
       .filter((v): v is number => v !== null && !isNaN(v));
 
     const avance = pcts.length > 0
-      ? Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length)
+      ? limitarPct(Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length))
       : 0;
 
     let estado = 'Óptimo';
@@ -710,8 +712,12 @@ export default function DashboardDirectora() {
               </thead>
               <tbody className="divide-y divide-slate-100 text-sm">
                 {metasFiltradas.map((r) => {
-                  const pct = r.cumplimiento_pct ? parseFloat(r.cumplimiento_pct) : null;
+                  const pctRaw = r.cumplimiento_pct ? parseFloat(r.cumplimiento_pct) : null;
+                  const pct = pctRaw !== null && !isNaN(pctRaw) ? limitarPct(pctRaw) : null;
                   const colorBarra = pct === null ? 'bg-slate-300' : pct >= 100 ? 'bg-emerald-500' : pct >= 80 ? 'bg-amber-400' : 'bg-rose-500';
+                  const resDisplay = r.resultado !== null
+                    ? (r.forma_calculo === 'PORCENTAJE' ? `${limitarPct(parseFloat(r.resultado))}` : r.resultado)
+                    : null;
 
                   return (
                     <tr 
@@ -737,13 +743,15 @@ export default function DashboardDirectora() {
                         </span>
                       </td>
                       <td className="py-3 px-4 text-xs text-slate-600 font-medium tabular-nums whitespace-nowrap">
-                        {r.estado === 'SIN_CONFIGURAR' ? '—' : `${r.numerador}${r.denominador !== null ? ` / ${r.denominador}` : ''}`}
+                        {r.estado === 'SIN_CONFIGURAR'
+                          ? '—'
+                          : `${Math.round(Number(r.numerador)).toLocaleString('es-CL')}${r.denominador !== null ? ` / ${Math.round(Number(r.denominador)).toLocaleString('es-CL')}` : ''}`}
                       </td>
                       <td className="py-3 px-4 font-bold text-slate-700 tabular-nums">
                         {r.meta_valor ?? '—'}
                       </td>
                       <td className="py-3 px-4 font-black text-blue-950 tabular-nums">
-                        {r.resultado !== null ? `${r.resultado}${r.forma_calculo === 'PORCENTAJE' ? '%' : ''}` : '—'}
+                        {resDisplay !== null ? `${resDisplay}${r.forma_calculo === 'PORCENTAJE' ? '%' : ''}` : '—'}
                       </td>
                       <td className="py-3 px-4">
                         <div className="flex items-center gap-2 min-w-[120px]">

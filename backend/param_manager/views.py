@@ -266,9 +266,9 @@ class ComparativoHistoricoView(APIView):
                 r_eval = calcular_indicador(ind, anio_evaluacion, libros_eval, sector=sector_filtro)
                 r_base = calcular_indicador(ind, anio_base, libros_base, sector=sector_filtro)
 
-                # Cálculo real y trazable basado exclusivamente en planillas REM y base de datos
-                pct_eval = round(float(r_eval['cumplimiento_pct']), 1) if r_eval['cumplimiento_pct'] is not None else 0.0
-                pct_base = round(float(r_base['cumplimiento_pct']), 1) if r_base['cumplimiento_pct'] is not None else 0.0
+                # Cálculo real y trazable basado exclusivamente en planillas REM y base de datos (topado al 100%)
+                pct_eval = min(100.0, max(0.0, round(float(r_eval['cumplimiento_pct']), 1))) if r_eval['cumplimiento_pct'] is not None else 0.0
+                pct_base = min(100.0, max(0.0, round(float(r_base['cumplimiento_pct']), 1))) if r_base['cumplimiento_pct'] is not None else 0.0
                 delta = round(pct_eval - pct_base, 1)
                 deltas.append(delta)
 
@@ -335,36 +335,57 @@ class MetaValorViewSet(AuditoriaParametrizacionMixin, viewsets.ModelViewSet):
 
 class EstadoRemView(APIView):
     """
-    Retorna la matriz de meses cargados para cada serie REM (para EstadoDatos.tsx).
+    Retorna la matriz real de meses y hojas clínicas verificadas en los archivos REM cargados.
     """
     permission_classes = [IsAuthenticated, EsRolConsulta]
 
     def get(self, request):
+        import os
+        import openpyxl
         from django.utils import timezone
         from rem_manager.models import RemArchivo
-        anio = int(request.query_params.get('anio') or timezone.now().year)
-        archivos = RemArchivo.objects.filter(periodo_year=anio, estado=RemArchivo.Estado.VALIDO)
-        meses_cargados = set(archivos.values_list('periodo_mes', flat=True))
+
+        try:
+            anio = int(request.query_params.get('anio') or timezone.now().year)
+        except ValueError:
+            anio = timezone.now().year
+
+        archivos = RemArchivo.objects.filter(
+            periodo_year=anio, estado=RemArchivo.Estado.VALIDO
+        ).order_by('periodo_mes')
+
+        hojas_por_mes = {}
+        for arch in archivos:
+            if arch.archivo and os.path.exists(arch.archivo.path):
+                try:
+                    wb = openpyxl.load_workbook(arch.archivo.path, read_only=True)
+                    hojas_por_mes[arch.periodo_mes] = {s.strip().upper() for s in wb.sheetnames}
+                    wb.close()
+                except Exception:
+                    hojas_por_mes[arch.periodo_mes] = set()
 
         rems_definidos = [
-            ('A01', 'Atención Médica en APS'),
-            ('A02', 'Control de Salud Integral'),
-            ('A03', 'Salud de la Mujer y Perinatal'),
-            ('A04', 'Salud Infantil y Nutricional'),
-            ('A05', 'Salud del Adolescente'),
-            ('A06', 'Salud del Adulto y Adulto Mayor'),
-            ('A07', 'Salud Cardiovascular (PSCV)'),
-            ('A08', 'Salud Respiratoria (IRA - ERA)'),
-            ('A09', 'Salud Mental y Psiquiatría'),
-            ('A24', 'Procedimientos y Exámenes'),
-            ('A27', 'Consultas Médicas de Especialidad'),
-            ('A28', 'Vacunación e Inmunizaciones'),
-            ('P01', 'Población Inscrita FONASA'),
+            ('A01', 'Controles de Salud'),
+            ('A02', 'Examen de Medicina Preventiva y Morbilidad'),
+            ('A03', 'Inmunizaciones y Desarrollo Psicomotor'),
+            ('A04', 'Consultas de Salud y Servicios'),
+            ('A05', 'Regulación de Fertilidad y Salud Sexual'),
+            ('A06', 'Programa de Salud Respiratoria y Hospitalizaciones'),
+            ('A07', 'Consultas de Especialidad y Procedimientos'),
+            ('A08', 'Atención de Urgencia'),
+            ('A09', 'Salud Mental y Programa Cardiovascular'),
+            ('A11', 'Exámenes Preventivos y Tamizaje'),
+            ('A24', 'Actividades de Salud Comunitaria y Educación'),
+            ('A28', 'Atención Odontológica Integral'),
+            ('A29', 'Seguimiento Crónicos y Pie Diabético'),
         ]
 
         matriz = []
         for codigo, nombre in rems_definidos:
-            meses_map = {m: (m in meses_cargados) for m in range(1, 13)}
+            meses_map = {
+                m: (codigo in hojas_por_mes.get(m, set()))
+                for m in range(1, 13)
+            }
             matriz.append({
                 'rem': f'REM {codigo}',
                 'nombre': nombre,
@@ -374,7 +395,7 @@ class EstadoRemView(APIView):
         return Response({
             'anio': anio,
             'matriz': matriz,
-            'meses_cargados': sorted(list(meses_cargados))
+            'meses_cargados': sorted(list(hojas_por_mes.keys()))
         })
 
 
@@ -456,6 +477,17 @@ def _get_resumen_denominadores():
     return denominadores
 
 
+def _a_entero_str(valor):
+    """Convierte un valor numérico o Decimal de población a cadena entera sin decimales."""
+    if valor is None or valor == '':
+        return ''
+    try:
+        from decimal import Decimal, ROUND_HALF_UP
+        return str(int(Decimal(str(valor)).quantize(Decimal('1'), rounding=ROUND_HALF_UP)))
+    except Exception:
+        return str(valor)
+
+
 class PoblacionParametrizacionView(APIView):
     """
     RF-04 / RF-11: Permite consultar e ingresar la población inscrita FONASA y denominadores de metas.
@@ -489,23 +521,23 @@ class PoblacionParametrizacionView(APIView):
         return Response({
             'anio': pob.anio,
             'poblacion': {
-                'poblacion_total': str(pob.poblacion_total),
-                'mujeres_20_64': str(pob.mujeres_20_64),
-                'hombres_20_64': str(pob.hombres_20_64),
-                'adultos_mayores_65': str(pob.adultos_mayores_65),
-                'mujeres_25_64_pap': str(pob.mujeres_25_64_pap),
-                'ninos_12_23_meses': str(pob.ninos_12_23_meses),
-                'adolescentes_10_19': str(pob.adolescentes_10_19),
-                'prevalencia_dm2': str(pob.prevalencia_dm2),
-                'prevalencia_hta': str(pob.prevalencia_hta),
-                'ninos_menores_3_caries': str(pob.ninos_menores_3_caries),
+                'poblacion_total': _a_entero_str(pob.poblacion_total),
+                'mujeres_20_64': _a_entero_str(pob.mujeres_20_64),
+                'hombres_20_64': _a_entero_str(pob.hombres_20_64),
+                'adultos_mayores_65': _a_entero_str(pob.adultos_mayores_65),
+                'mujeres_25_64_pap': _a_entero_str(pob.mujeres_25_64_pap),
+                'ninos_12_23_meses': _a_entero_str(pob.ninos_12_23_meses),
+                'adolescentes_10_19': _a_entero_str(pob.adolescentes_10_19),
+                'prevalencia_dm2': _a_entero_str(pob.prevalencia_dm2),
+                'prevalencia_hta': _a_entero_str(pob.prevalencia_hta),
+                'ninos_menores_3_caries': _a_entero_str(pob.ninos_menores_3_caries),
                 'actualizado_en': pob.actualizado_en.strftime('%Y-%m-%d %H:%M') if pob.actualizado_en else ''
             },
             'denominadores': _get_resumen_denominadores()
         })
 
     def post(self, request):
-        from decimal import Decimal
+        from decimal import Decimal, ROUND_HALF_UP
         from .models import PoblacionAnual
         anio = int(request.data.get('anio', 2026))
         pob, _ = PoblacionAnual.objects.get_or_create(anio=anio)
@@ -516,7 +548,7 @@ class PoblacionParametrizacionView(APIView):
             'prevalencia_dm2', 'prevalencia_hta', 'ninos_menores_3_caries'
         ]
 
-        antes = {c: str(getattr(pob, c)) for c in campos}
+        antes = {c: _a_entero_str(getattr(pob, c)) for c in campos}
 
         # Extraer campos si vienen anidados en 'poblacion' o planos en request.data
         data_source = request.data.get('poblacion') if isinstance(request.data.get('poblacion'), dict) else request.data
@@ -525,7 +557,8 @@ class PoblacionParametrizacionView(APIView):
             val = data_source.get(c)
             if val is not None and str(val).strip() != '':
                 try:
-                    setattr(pob, c, Decimal(str(val)))
+                    entero = Decimal(str(val)).quantize(Decimal('1'), rounding=ROUND_HALF_UP)
+                    setattr(pob, c, entero)
                 except Exception:
                     pass
 
@@ -540,8 +573,9 @@ class PoblacionParametrizacionView(APIView):
                 val = d.get('valor')
                 if ind_id and val is not None and str(val).strip() != '':
                     try:
+                        valor_ent = Decimal(str(val)).quantize(Decimal('1'), rounding=ROUND_HALF_UP)
                         ComponenteDato.objects.filter(indicador_id=ind_id, tipo='DENOMINADOR').update(
-                            valor_fijo=Decimal(str(val)),
+                            valor_fijo=valor_ent,
                             origen='VALOR_FIJO'
                         )
                     except Exception:
@@ -556,7 +590,7 @@ class PoblacionParametrizacionView(APIView):
                 rol_usuario=rol_nombre,
                 tabla_afectada='PoblacionAnual',
                 valor_anterior=antes,
-                valor_nuevo={c: str(getattr(pob, c)) for c in campos},
+                valor_nuevo={c: _a_entero_str(getattr(pob, c)) for c in campos},
                 ip_origen=request.META.get('REMOTE_ADDR', '127.0.0.1')
             )
         except Exception:
@@ -565,7 +599,7 @@ class PoblacionParametrizacionView(APIView):
         return Response({
             'status': 'success',
             'message': f'Población y denominadores para el año {anio} actualizados correctamente.',
-            'poblacion': {c: str(getattr(pob, c)) for c in campos},
+            'poblacion': {c: _a_entero_str(getattr(pob, c)) for c in campos},
             'denominadores': _get_resumen_denominadores()
         })
 

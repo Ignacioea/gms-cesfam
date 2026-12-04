@@ -14,20 +14,6 @@ export default function EstadoDatos() {
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState('');
 
-  // Lista de REMs principales de la Serie A evaluados en IAAPS y Metas Comunales
-  const remsLista = [
-    { rem: 'REM A01', nombre: 'Control de Salud Cardiovascular y GES' },
-    { rem: 'REM A02', nombre: 'Atención Odontológica General y Especialidad' },
-    { rem: 'REM A03', nombre: 'Programa Salud Infantil y Vacunatorio' },
-    { rem: 'REM A04', nombre: 'Programa de la Mujer y GES Ginecológico' },
-    { rem: 'REM A05', nombre: 'Salud Mental y Psiquiatría Comunitaria' },
-    { rem: 'REM A06', nombre: 'Programa Adulto Mayor (EMPAM)' },
-    { rem: 'REM A07', nombre: 'Morbilidad Médica y de Enfermería' },
-    { rem: 'REM A08', nombre: 'Procedimientos Clínicos y Toma de Muestras' },
-    { rem: 'REM A09', nombre: 'Urgencias y SAPU' },
-    { rem: 'REM A10', nombre: 'Programa Adolescente y Espacios Amigables' }
-  ];
-
   const mesesNombres = [
     'Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 
     'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'
@@ -37,21 +23,11 @@ export default function EstadoDatos() {
     setCargando(true);
     setError('');
     try {
-      // Intentamos consultar al backend el estado de cargas. Si tu endpoint varía, ajústalo aquí.
       const res = await api.get('param/estado-rem/', { params: { anio } });
       setDatosMatriz(res.data.matriz || []);
     } catch {
-      // Simulación estructurada de datos por defecto si el endpoint aún no está implementado en backend
-      const simulacion: EstadoRemMes[] = remsLista.map((r, idx) => ({
-        rem: r.rem,
-        nombre: r.nombre,
-        meses: {
-          1: true, 2: true, 3: true, 4: true, 
-          5: idx % 2 === 0, 6: idx % 3 !== 0, 
-          7: false, 8: false, 9: false, 10: false, 11: false, 12: false
-        }
-      }));
-      setDatosMatriz(simulacion);
+      setDatosMatriz([]);
+      setError('No se pudo consultar el estado real de las planillas REM desde el servidor.');
     } finally {
       setCargando(false);
     }
@@ -66,7 +42,7 @@ export default function EstadoDatos() {
   const celdasCargadas = datosMatriz.reduce((acc, curr) => {
     return acc + Object.values(curr.meses).filter(Boolean).length;
   }, 0);
-  const porcentajeAvance = totalCeldas > 0 ? Math.round((celdasCargadas / totalCeldas) * 100) : 0;
+  const porcentajeAvance = totalCeldas > 0 ? Math.min(100, Math.max(0, Math.round((celdasCargadas / totalCeldas) * 100))) : 0;
 
   return (
     <div className="w-full min-h-full bg-slate-50 p-6 md:p-8 space-y-6">

@@ -168,6 +168,7 @@ SIMPLE_JWT = {
     'REFRESH_TOKEN_LIFETIME': timedelta(days=1),     # El token de refresco dura 1 día
     'ROTATE_REFRESH_TOKENS': True,
     'BLACKLIST_AFTER_ROTATION': True,
+    'UPDATE_LAST_LOGIN': True,
     'AUTH_HEADER_TYPES': ('Bearer',),                # Header: Authorization: Bearer <token>
     'USER_ID_FIELD': 'id',                  # Clave primaria del modelo Usuario
     'USER_ID_CLAIM': 'user_id',
