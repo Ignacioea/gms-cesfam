@@ -123,7 +123,7 @@ export default function CargaYParametrizacionRem() {
   const [advertenciasDetalle, setAdvertenciasDetalle] = useState<DetalleErrorRem[]>([]);
 
   const [parametros, setParametros] = useState({
-    hojaRem: 'REM A24',
+    hojaRem: 'A24',
     celdaEstablecimiento: 'B4',
     celdaMes: 'C2',
     filaInicioDatos: 12,
@@ -231,7 +231,7 @@ export default function CargaYParametrizacionRem() {
       ponderacion: item.ponderacion || '',
       forma_calculo: item.forma_calculo || 'PORCENTAJE',
       orientacion: item.orientacion || 'MAYOR_MEJOR',
-      num_hoja: item.num_hoja || 'REM A24',
+      num_hoja: item.num_hoja || 'A24',
       num_celda: item.num_celda || '',
       num_descripcion: item.num_descripcion || ''
     });
