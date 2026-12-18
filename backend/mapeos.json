@@ -1,0 +1,2447 @@
+[
+{
+  "model": "param_manager.programa",
+  "pk": 1,
+  "fields": {
+    "nombre": "Transversal",
+    "descripcion": "Programa Transversal",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.programa",
+  "pk": 2,
+  "fields": {
+    "nombre": "Cardiovascular",
+    "descripcion": "Programa Cardiovascular",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.programa",
+  "pk": 3,
+  "fields": {
+    "nombre": "Respiratorio (Asma/EPOC)",
+    "descripcion": "Programa Respiratorio (Asma/EPOC)",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.programa",
+  "pk": 4,
+  "fields": {
+    "nombre": "Salud Mental",
+    "descripcion": "Programa Salud Mental",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.programa",
+  "pk": 5,
+  "fields": {
+    "nombre": "Odontológico",
+    "descripcion": "Programa Odontológico",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.programa",
+  "pk": 6,
+  "fields": {
+    "nombre": "Salud Maternal y Reproductiva",
+    "descripcion": "Programa Salud Maternal y Reproductiva",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.programa",
+  "pk": 7,
+  "fields": {
+    "nombre": "Niñez y Adolescencia",
+    "descripcion": "Programa Niñez y Adolescencia",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.programa",
+  "pk": 8,
+  "fields": {
+    "nombre": "Adulto y Persona Mayor",
+    "descripcion": "Programa Adulto y Persona Mayor",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.programa",
+  "pk": 9,
+  "fields": {
+    "nombre": "Salud Comunitaria",
+    "descripcion": "Programa Salud Comunitaria",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.meta",
+  "pk": 1,
+  "fields": {
+    "codigo": "IAAPS-1",
+    "nombre": "Modelo Asistencial: autoevaluación MAIS",
+    "descripcion": "Indicador IAAPS 2026 según Orientaciones Técnicas Índice de Actividad de la APS (MINSAL, marzo 2026).",
+    "seccion": "RISS",
+    "programa": 1,
+    "vigente": true,
+    "creado_en": "2026-11-18T02:13:54.248Z",
+    "actualizado_en": "2026-11-18T02:13:54.248Z"
+  }
+},
+{
+  "model": "param_manager.meta",
+  "pk": 2,
+  "fields": {
+    "codigo": "IAAPS-2",
+    "nombre": "Ámbito RISS: organización y gestión",
+    "descripcion": "Indicador IAAPS 2026 según Orientaciones Técnicas Índice de Actividad de la APS (MINSAL, marzo 2026).",
+    "seccion": "RISS",
+    "programa": 1,
+    "vigente": true,
+    "creado_en": "2026-11-18T02:13:54.253Z",
+    "actualizado_en": "2026-11-18T02:13:54.253Z"
+  }
+},
+{
+  "model": "param_manager.meta",
+  "pk": 3,
+  "fields": {
+    "codigo": "IAAPS-3",
+    "nombre": "Tasa de consultas médicas de morbilidad",
+    "descripcion": "Indicador IAAPS 2026 según Orientaciones Técnicas Índice de Actividad de la APS (MINSAL, marzo 2026).",
+    "seccion": "PRODUCCION",
+    "programa": 1,
+    "vigente": true,
+    "creado_en": "2026-11-18T02:13:54.258Z",
+    "actualizado_en": "2026-11-18T02:13:54.258Z"
+  }
+},
+{
+  "model": "param_manager.meta",
+  "pk": 4,
+  "fields": {
+    "codigo": "IAAPS-4",
+    "nombre": "Porcentaje de derivación al nivel secundario",
+    "descripcion": "Indicador IAAPS 2026 según Orientaciones Técnicas Índice de Actividad de la APS (MINSAL, marzo 2026).",
+    "seccion": "PRODUCCION",
+    "programa": 1,
+    "vigente": true,
+    "creado_en": "2026-11-18T02:13:54.261Z",
+    "actualizado_en": "2026-11-18T02:13:54.261Z"
+  }
+},
+{
+  "model": "param_manager.meta",
+  "pk": 5,
+  "fields": {
+    "codigo": "IAAPS-5",
+    "nombre": "Tasa de visita domiciliaria integral",
+    "descripcion": "Indicador IAAPS 2026 según Orientaciones Técnicas Índice de Actividad de la APS (MINSAL, marzo 2026).",
+    "seccion": "PRODUCCION",
+    "programa": 8,
+    "vigente": true,
+    "creado_en": "2026-11-18T02:13:54.263Z",
+    "actualizado_en": "2026-11-18T02:13:54.263Z"
+  }
+},
+{
+  "model": "param_manager.meta",
+  "pk": 6,
+  "fields": {
+    "codigo": "IAAPS-6",
+    "nombre": "Cobertura de Examen de Medicina Preventiva (20 años y más)",
+    "descripcion": "Indicador IAAPS 2026 según Orientaciones Técnicas Índice de Actividad de la APS (MINSAL, marzo 2026).",
+    "seccion": "PRODUCCION",
+    "programa": 8,
+    "vigente": true,
+    "creado_en": "2026-11-18T02:13:54.266Z",
+    "actualizado_en": "2026-11-18T02:13:54.266Z"
+  }
+},
+{
+  "model": "param_manager.meta",
+  "pk": 7,
+  "fields": {
+    "codigo": "IAAPS-7",
+    "nombre": "Cobertura de evaluación del desarrollo psicomotor (12-23 meses)",
+    "descripcion": "Indicador IAAPS 2026 según Orientaciones Técnicas Índice de Actividad de la APS (MINSAL, marzo 2026).",
+    "seccion": "PRODUCCION",
+    "programa": 7,
+    "vigente": true,
+    "creado_en": "2026-11-18T02:13:54.272Z",
+    "actualizado_en": "2026-11-18T02:13:54.272Z"
+  }
+},
+{
+  "model": "param_manager.meta",
+  "pk": 8,
+  "fields": {
+    "codigo": "IAAPS-8",
+    "nombre": "Cobertura de control de salud integral a adolescentes",
+    "descripcion": "Indicador IAAPS 2026 según Orientaciones Técnicas Índice de Actividad de la APS (MINSAL, marzo 2026).",
+    "seccion": "PRODUCCION",
+    "programa": 7,
+    "vigente": true,
+    "creado_en": "2026-11-18T02:13:54.275Z",
+    "actualizado_en": "2026-11-18T02:13:54.275Z"
+  }
+},
+{
+  "model": "param_manager.meta",
+  "pk": 9,
+  "fields": {
+    "codigo": "IAAPS-9",
+    "nombre": "Atención integral en salud mental",
+    "descripcion": "Indicador IAAPS 2026 según Orientaciones Técnicas Índice de Actividad de la APS (MINSAL, marzo 2026).",
+    "seccion": "PRODUCCION",
+    "programa": 4,
+    "vigente": true,
+    "creado_en": "2026-11-18T02:13:54.277Z",
+    "actualizado_en": "2026-11-18T02:13:54.277Z"
+  }
+},
+{
+  "model": "param_manager.meta",
+  "pk": 10,
+  "fields": {
+    "codigo": "IAAPS-10",
+    "nombre": "Cumplimiento de garantías GES en APS",
+    "descripcion": "Indicador IAAPS 2026 según Orientaciones Técnicas Índice de Actividad de la APS (MINSAL, marzo 2026).",
+    "seccion": "PRODUCCION",
+    "programa": 1,
+    "vigente": true,
+    "creado_en": "2026-11-18T02:13:54.283Z",
+    "actualizado_en": "2026-11-18T02:13:54.283Z"
+  }
+},
+{
+  "model": "param_manager.meta",
+  "pk": 11,
+  "fields": {
+    "codigo": "IAAPS-11",
+    "nombre": "Cobertura de vacunación anti-influenza",
+    "descripcion": "Indicador IAAPS 2026 según Orientaciones Técnicas Índice de Actividad de la APS (MINSAL, marzo 2026).",
+    "seccion": "PRODUCCION",
+    "programa": 7,
+    "vigente": true,
+    "creado_en": "2026-11-18T02:13:54.285Z",
+    "actualizado_en": "2026-11-18T02:13:54.285Z"
+  }
+},
+{
+  "model": "param_manager.meta",
+  "pk": 12,
+  "fields": {
+    "codigo": "IAAPS-12",
+    "nombre": "Ingreso precoz a control de embarazo",
+    "descripcion": "Indicador IAAPS 2026 según Orientaciones Técnicas Índice de Actividad de la APS (MINSAL, marzo 2026).",
+    "seccion": "PRODUCCION",
+    "programa": 6,
+    "vigente": true,
+    "creado_en": "2026-11-18T02:13:54.288Z",
+    "actualizado_en": "2026-11-18T02:13:54.288Z"
+  }
+},
+{
+  "model": "param_manager.meta",
+  "pk": 13,
+  "fields": {
+    "codigo": "IAAPS-13",
+    "nombre": "Adolescentes con regulación de fertilidad",
+    "descripcion": "Indicador IAAPS 2026 según Orientaciones Técnicas Índice de Actividad de la APS (MINSAL, marzo 2026).",
+    "seccion": "PRODUCCION",
+    "programa": 6,
+    "vigente": true,
+    "creado_en": "2026-11-18T02:13:54.290Z",
+    "actualizado_en": "2026-11-18T02:13:54.290Z"
+  }
+},
+{
+  "model": "param_manager.meta",
+  "pk": 14,
+  "fields": {
+    "codigo": "IAAPS-14",
+    "nombre": "Cobertura de Diabetes Mellitus tipo 2",
+    "descripcion": "Indicador IAAPS 2026 según Orientaciones Técnicas Índice de Actividad de la APS (MINSAL, marzo 2026).",
+    "seccion": "PRODUCCION",
+    "programa": 2,
+    "vigente": true,
+    "creado_en": "2026-11-18T02:13:54.293Z",
+    "actualizado_en": "2026-11-18T02:13:54.293Z"
+  }
+},
+{
+  "model": "param_manager.meta",
+  "pk": 15,
+  "fields": {
+    "codigo": "IAAPS-15",
+    "nombre": "Cobertura de Hipertensión Arterial",
+    "descripcion": "Indicador IAAPS 2026 según Orientaciones Técnicas Índice de Actividad de la APS (MINSAL, marzo 2026).",
+    "seccion": "PRODUCCION",
+    "programa": 2,
+    "vigente": true,
+    "creado_en": "2026-11-18T02:13:54.295Z",
+    "actualizado_en": "2026-11-18T02:13:54.295Z"
+  }
+},
+{
+  "model": "param_manager.meta",
+  "pk": 16,
+  "fields": {
+    "codigo": "IAAPS-16",
+    "nombre": "Utilización de servicios de salud",
+    "descripcion": "Indicador IAAPS 2026 según Orientaciones Técnicas Índice de Actividad de la APS (MINSAL, marzo 2026).",
+    "seccion": "PRODUCCION",
+    "programa": 1,
+    "vigente": true,
+    "creado_en": "2026-11-18T02:13:54.298Z",
+    "actualizado_en": "2026-11-18T02:13:54.298Z"
+  }
+},
+{
+  "model": "param_manager.meta",
+  "pk": 17,
+  "fields": {
+    "codigo": "IAAPS-17",
+    "nombre": "Niños menores de 3 años libres de caries",
+    "descripcion": "Indicador IAAPS 2026 según Orientaciones Técnicas Índice de Actividad de la APS (MINSAL, marzo 2026).",
+    "seccion": "IMPACTO",
+    "programa": 5,
+    "vigente": true,
+    "creado_en": "2026-11-18T02:13:54.299Z",
+    "actualizado_en": "2026-11-18T02:13:54.299Z"
+  }
+},
+{
+  "model": "param_manager.meta",
+  "pk": 18,
+  "fields": {
+    "codigo": "IAAPS-18",
+    "nombre": "Prevalencia de normalidad en menores de 2 años",
+    "descripcion": "Indicador IAAPS 2026 según Orientaciones Técnicas Índice de Actividad de la APS (MINSAL, marzo 2026).",
+    "seccion": "IMPACTO",
+    "programa": 7,
+    "vigente": true,
+    "creado_en": "2026-11-18T02:13:54.302Z",
+    "actualizado_en": "2026-11-18T02:13:54.302Z"
+  }
+},
+{
+  "model": "param_manager.meta",
+  "pk": 19,
+  "fields": {
+    "codigo": "IAAPS-19",
+    "nombre": "Hospitalizaciones evitables por condiciones sensibles a APS",
+    "descripcion": "Indicador IAAPS 2026 según Orientaciones Técnicas Índice de Actividad de la APS (MINSAL, marzo 2026).",
+    "seccion": "IMPACTO",
+    "programa": 1,
+    "vigente": true,
+    "creado_en": "2026-11-18T02:13:54.304Z",
+    "actualizado_en": "2026-11-18T02:13:54.304Z"
+  }
+},
+{
+  "model": "param_manager.meta",
+  "pk": 20,
+  "fields": {
+    "codigo": "MS-1",
+    "nombre": "Recuperación del desarrollo psicomotor en niños y niñas",
+    "descripcion": "Meta sanitaria comunal 2026 (Ley 19.813, Resolución Exenta N°650/2025).",
+    "seccion": "COMUNAL",
+    "programa": 7,
+    "vigente": true,
+    "creado_en": "2026-11-18T02:13:54.306Z",
+    "actualizado_en": "2026-11-18T02:13:54.306Z"
+  }
+},
+{
+  "model": "param_manager.meta",
+  "pk": 21,
+  "fields": {
+    "codigo": "MS-2",
+    "nombre": "Reducir brecha de cobertura de Papanicolaou",
+    "descripcion": "Meta sanitaria comunal 2026 (Ley 19.813, Resolución Exenta N°650/2025).",
+    "seccion": "COMUNAL",
+    "programa": 6,
+    "vigente": true,
+    "creado_en": "2026-11-18T02:13:54.308Z",
+    "actualizado_en": "2026-11-18T02:13:54.308Z"
+  }
+},
+{
+  "model": "param_manager.meta",
+  "pk": 22,
+  "fields": {
+    "codigo": "MS-3a",
+    "nombre": "Control con enfoque de riesgo odontológico",
+    "descripcion": "Meta sanitaria comunal 2026 (Ley 19.813, Resolución Exenta N°650/2025).",
+    "seccion": "COMUNAL",
+    "programa": 5,
+    "vigente": true,
+    "creado_en": "2026-11-18T02:13:54.310Z",
+    "actualizado_en": "2026-11-18T02:13:54.310Z"
+  }
+},
+{
+  "model": "param_manager.meta",
+  "pk": 23,
+  "fields": {
+    "codigo": "MS-3b",
+    "nombre": "Niños y niñas de 6 años libres de caries",
+    "descripcion": "Meta sanitaria comunal 2026 (Ley 19.813, Resolución Exenta N°650/2025).",
+    "seccion": "COMUNAL",
+    "programa": 5,
+    "vigente": true,
+    "creado_en": "2026-11-18T02:13:54.312Z",
+    "actualizado_en": "2026-11-18T02:13:54.312Z"
+  }
+},
+{
+  "model": "param_manager.meta",
+  "pk": 24,
+  "fields": {
+    "codigo": "MS-4a",
+    "nombre": "Aumentar compensación efectiva de personas con diabetes",
+    "descripcion": "Meta sanitaria comunal 2026 (Ley 19.813, Resolución Exenta N°650/2025).",
+    "seccion": "COMUNAL",
+    "programa": 2,
+    "vigente": true,
+    "creado_en": "2026-11-18T02:13:54.313Z",
+    "actualizado_en": "2026-11-18T02:13:54.313Z"
+  }
+},
+{
+  "model": "param_manager.meta",
+  "pk": 25,
+  "fields": {
+    "codigo": "MS-4b",
+    "nombre": "Evaluación de pie diabético",
+    "descripcion": "Meta sanitaria comunal 2026 (Ley 19.813, Resolución Exenta N°650/2025).",
+    "seccion": "COMUNAL",
+    "programa": 2,
+    "vigente": true,
+    "creado_en": "2026-11-18T02:13:54.315Z",
+    "actualizado_en": "2026-11-18T02:13:54.315Z"
+  }
+},
+{
+  "model": "param_manager.meta",
+  "pk": 26,
+  "fields": {
+    "codigo": "MS-5",
+    "nombre": "Aumentar la compensación de personas hipertensas",
+    "descripcion": "Meta sanitaria comunal 2026 (Ley 19.813, Resolución Exenta N°650/2025).",
+    "seccion": "COMUNAL",
+    "programa": 2,
+    "vigente": true,
+    "creado_en": "2026-11-18T02:13:54.318Z",
+    "actualizado_en": "2026-11-18T02:13:54.318Z"
+  }
+},
+{
+  "model": "param_manager.meta",
+  "pk": 27,
+  "fields": {
+    "codigo": "MS-6",
+    "nombre": "Lactancia materna exclusiva al sexto mes de vida",
+    "descripcion": "Meta sanitaria comunal 2026 (Ley 19.813, Resolución Exenta N°650/2025).",
+    "seccion": "COMUNAL",
+    "programa": 7,
+    "vigente": true,
+    "creado_en": "2026-11-18T02:13:54.319Z",
+    "actualizado_en": "2026-11-18T02:13:54.319Z"
+  }
+},
+{
+  "model": "param_manager.meta",
+  "pk": 28,
+  "fields": {
+    "codigo": "MS-7",
+    "nombre": "Cobertura efectiva de tratamiento en asma y EPOC",
+    "descripcion": "Meta sanitaria comunal 2026 (Ley 19.813, Resolución Exenta N°650/2025).",
+    "seccion": "COMUNAL",
+    "programa": 3,
+    "vigente": true,
+    "creado_en": "2026-11-18T02:13:54.321Z",
+    "actualizado_en": "2026-11-18T02:13:54.321Z"
+  }
+},
+{
+  "model": "param_manager.meta",
+  "pk": 29,
+  "fields": {
+    "codigo": "MS-8",
+    "nombre": "Plan de trabajo en salud comunitaria",
+    "descripcion": "Meta sanitaria comunal 2026 (Ley 19.813, Resolución Exenta N°650/2025).",
+    "seccion": "COMUNAL",
+    "programa": 9,
+    "vigente": true,
+    "creado_en": "2026-11-18T02:13:54.323Z",
+    "actualizado_en": "2026-11-18T02:13:54.323Z"
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 1,
+  "fields": {
+    "meta": 1,
+    "codigo": "1",
+    "nombre": "Centros de salud autoevaluados en modelo MAIS",
+    "descripcion": "",
+    "forma_calculo": "PORCENTAJE",
+    "formula_display": "N° centros autoevaluados con instrumento MAIS vigente / Total establecimientos × 100",
+    "ponderacion": "4.00",
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 2,
+  "fields": {
+    "meta": 2,
+    "codigo": "2.1",
+    "nombre": "Continuidad de la atención (horario extendido)",
+    "descripcion": "",
+    "forma_calculo": "PORCENTAJE",
+    "formula_display": "N° establecimientos con horario 8:00-20:00 L-V y sáb 9:00-13:00 / Total visitados × 100",
+    "ponderacion": "4.00",
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 3,
+  "fields": {
+    "meta": 2,
+    "codigo": "2.2",
+    "nombre": "Disponibilidad de fármacos trazadores",
+    "descripcion": "",
+    "forma_calculo": "PORCENTAJE",
+    "formula_display": "N° fármacos trazadores disponibles / Total fármacos trazadores × 100",
+    "ponderacion": "4.00",
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 4,
+  "fields": {
+    "meta": 3,
+    "codigo": "3",
+    "nombre": "Tasa de consultas médicas de morbilidad",
+    "descripcion": "",
+    "forma_calculo": "RAZON",
+    "formula_display": "N° consultas de morbilidad por médico / Población inscrita validada",
+    "ponderacion": "6.00",
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 5,
+  "fields": {
+    "meta": 4,
+    "codigo": "4",
+    "nombre": "Porcentaje de derivación al nivel secundario",
+    "descripcion": "",
+    "forma_calculo": "PORCENTAJE",
+    "formula_display": "N° SIC de controles y consultas médicas generadas en APS / Total controles y consultas × 100 (meta: < 10%)",
+    "ponderacion": "5.00",
+    "orientacion": "MENOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 6,
+  "fields": {
+    "meta": 5,
+    "codigo": "5",
+    "nombre": "Tasa de visita domiciliaria integral",
+    "descripcion": "",
+    "forma_calculo": "RAZON",
+    "formula_display": "N° visitas domiciliarias integrales / N° familias (población inscrita / 3,3)",
+    "ponderacion": "5.00",
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 7,
+  "fields": {
+    "meta": 6,
+    "codigo": "6.1.A",
+    "nombre": "Cobertura EMP en mujeres de 20 a 64 años",
+    "descripcion": "",
+    "forma_calculo": "PORCENTAJE",
+    "formula_display": "N° EMP realizados a mujeres 20-64 años / Total mujeres 20-64 inscritas validadas (excluye embarazadas 20-54) × 100",
+    "ponderacion": "5.00",
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 8,
+  "fields": {
+    "meta": 6,
+    "codigo": "6.1.B",
+    "nombre": "Cobertura EMP en hombres de 20 a 64 años",
+    "descripcion": "",
+    "forma_calculo": "PORCENTAJE",
+    "formula_display": "N° EMP realizados a hombres 20-64 años / Total hombres 20-64 inscritos validados × 100",
+    "ponderacion": "4.00",
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 9,
+  "fields": {
+    "meta": 6,
+    "codigo": "6.2",
+    "nombre": "Cobertura EMP en personas de 65 años y más",
+    "descripcion": "",
+    "forma_calculo": "PORCENTAJE",
+    "formula_display": "N° EMP realizados a personas 65+ / Total personas 65+ inscritas validadas × 100",
+    "ponderacion": "5.00",
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 10,
+  "fields": {
+    "meta": 7,
+    "codigo": "7",
+    "nombre": "Cobertura de evaluación del desarrollo psicomotor (12-23 meses)",
+    "descripcion": "",
+    "forma_calculo": "PORCENTAJE",
+    "formula_display": "N° niños/as 12-23 meses con evaluación EDPM / Total niños/as 12-23 meses bajo control × 100",
+    "ponderacion": "5.00",
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 11,
+  "fields": {
+    "meta": 8,
+    "codigo": "8",
+    "nombre": "Cobertura de control de salud integral a adolescentes (10-19 años)",
+    "descripcion": "",
+    "forma_calculo": "PORCENTAJE",
+    "formula_display": "N° controles de salud integral a adolescentes 10-19 años / Total adolescentes 10-19 inscritos validados × 100",
+    "ponderacion": "6.00",
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 12,
+  "fields": {
+    "meta": 9,
+    "codigo": "9.1",
+    "nombre": "Cobertura de atención integral en salud mental",
+    "descripcion": "",
+    "forma_calculo": "PORCENTAJE",
+    "formula_display": "N° personas con trastornos mentales bajo control 0+ / N° esperados según prevalencia × 100",
+    "ponderacion": "5.50",
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 13,
+  "fields": {
+    "meta": 9,
+    "codigo": "9.2",
+    "nombre": "Tasa de controles de atención integral en salud mental",
+    "descripcion": "",
+    "forma_calculo": "RAZON",
+    "formula_display": "N° controles de salud mental realizados 0+ / Personas bajo control en programa salud mental",
+    "ponderacion": "3.30",
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 14,
+  "fields": {
+    "meta": 9,
+    "codigo": "9.3",
+    "nombre": "Personas egresadas por alta clínica en salud mental",
+    "descripcion": "",
+    "forma_calculo": "PORCENTAJE",
+    "formula_display": "N° personas egresadas por alta clínica 0+ / Personas bajo control en programa salud mental × 100",
+    "ponderacion": "2.20",
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 15,
+  "fields": {
+    "meta": 10,
+    "codigo": "10",
+    "nombre": "Cumplimiento de garantías GES de ejecución en APS",
+    "descripcion": "",
+    "forma_calculo": "PORCENTAJE",
+    "formula_display": "N° casos GES cumplidos en APS / N° casos GES vigilados × 100 (excluido del total IAAPS)",
+    "ponderacion": null,
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 16,
+  "fields": {
+    "meta": 11,
+    "codigo": "11",
+    "nombre": "Cobertura de vacunación anti-influenza en población objetivo",
+    "descripcion": "",
+    "forma_calculo": "PORCENTAJE",
+    "formula_display": "N° personas de grupos objetivo vacunadas / Total población grupos objetivo × 100",
+    "ponderacion": "5.00",
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 17,
+  "fields": {
+    "meta": 12,
+    "codigo": "12",
+    "nombre": "Ingreso precoz de mujeres a control de embarazo",
+    "descripcion": "",
+    "forma_calculo": "PORCENTAJE",
+    "formula_display": "N° embarazadas ingresadas antes de 14 semanas / Total embarazadas ingresadas a control × 100",
+    "ponderacion": "6.00",
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 18,
+  "fields": {
+    "meta": 13,
+    "codigo": "13",
+    "nombre": "Cobertura de adolescentes 15-19 años con regulación de fertilidad",
+    "descripcion": "",
+    "forma_calculo": "PORCENTAJE",
+    "formula_display": "N° adolescentes 15-19 inscritas con método de regulación de fertilidad / Total adolescentes 15-19 inscritas × 100",
+    "ponderacion": "6.00",
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 19,
+  "fields": {
+    "meta": 14,
+    "codigo": "14",
+    "nombre": "Cobertura de Diabetes Mellitus tipo 2 (15 años y más)",
+    "descripcion": "",
+    "forma_calculo": "PORCENTAJE",
+    "formula_display": "N° personas 15+ con DM2 bajo control / N° esperadas según prevalencia × 100",
+    "ponderacion": "6.00",
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 20,
+  "fields": {
+    "meta": 15,
+    "codigo": "15",
+    "nombre": "Cobertura de Hipertensión Arterial (15 años y más)",
+    "descripcion": "",
+    "forma_calculo": "PORCENTAJE",
+    "formula_display": "N° personas 15+ con HTA bajo control / N° esperadas según prevalencia × 100",
+    "ponderacion": "6.00",
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 21,
+  "fields": {
+    "meta": 16,
+    "codigo": "16",
+    "nombre": "Utilización de servicios de salud",
+    "descripcion": "",
+    "forma_calculo": "PORCENTAJE",
+    "formula_display": "N° personas individualizadas con ≥ 1 prestación / Población inscrita validada × 100",
+    "ponderacion": "6.00",
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 22,
+  "fields": {
+    "meta": 17,
+    "codigo": "17",
+    "nombre": "Proporción de niñas y niños menores de 3 años libres de caries",
+    "descripcion": "",
+    "forma_calculo": "PORCENTAJE",
+    "formula_display": "N° niños/as < 3 años con CEOD = 0 / Total niños/as < 3 años inscritos validados × 100",
+    "ponderacion": "5.00",
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 23,
+  "fields": {
+    "meta": 18,
+    "codigo": "18",
+    "nombre": "Prevalencia de normalidad nutricional en menores de 2 años",
+    "descripcion": "",
+    "forma_calculo": "PORCENTAJE",
+    "formula_display": "N° niños/as < 2 años con estado nutricional normal / Total niños/as < 2 años bajo control × 100",
+    "ponderacion": "4.00",
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 24,
+  "fields": {
+    "meta": 19,
+    "codigo": "19",
+    "nombre": "Tasa de hospitalizaciones evitables por condiciones sensibles a APS",
+    "descripcion": "",
+    "forma_calculo": "TASA",
+    "formula_display": "N° hospitalizaciones evitables × 10.000 / Total población inscrita validada (meta: línea base)",
+    "ponderacion": null,
+    "orientacion": "MENOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 25,
+  "fields": {
+    "meta": 20,
+    "codigo": "MS-1",
+    "nombre": "Recuperación del desarrollo psicomotor en niños y niñas",
+    "descripcion": "",
+    "forma_calculo": "PORCENTAJE",
+    "formula_display": "",
+    "ponderacion": "4.50",
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 26,
+  "fields": {
+    "meta": 21,
+    "codigo": "MS-2",
+    "nombre": "Reducir brecha de cobertura de Papanicolaou",
+    "descripcion": "",
+    "forma_calculo": "PORCENTAJE",
+    "formula_display": "",
+    "ponderacion": null,
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 27,
+  "fields": {
+    "meta": 22,
+    "codigo": "MS-3a",
+    "nombre": "Control con enfoque de riesgo odontológico",
+    "descripcion": "",
+    "forma_calculo": "PORCENTAJE",
+    "formula_display": "",
+    "ponderacion": null,
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 28,
+  "fields": {
+    "meta": 23,
+    "codigo": "MS-3b",
+    "nombre": "Niños y niñas de 6 años libres de caries",
+    "descripcion": "",
+    "forma_calculo": "PORCENTAJE",
+    "formula_display": "",
+    "ponderacion": null,
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 29,
+  "fields": {
+    "meta": 24,
+    "codigo": "MS-4a",
+    "nombre": "Aumentar compensación efectiva de personas con diabetes",
+    "descripcion": "",
+    "forma_calculo": "PORCENTAJE",
+    "formula_display": "",
+    "ponderacion": null,
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 30,
+  "fields": {
+    "meta": 25,
+    "codigo": "MS-4b",
+    "nombre": "Evaluación de pie diabético",
+    "descripcion": "",
+    "forma_calculo": "PORCENTAJE",
+    "formula_display": "",
+    "ponderacion": null,
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 31,
+  "fields": {
+    "meta": 26,
+    "codigo": "MS-5",
+    "nombre": "Aumentar la compensación de personas hipertensas",
+    "descripcion": "",
+    "forma_calculo": "PORCENTAJE",
+    "formula_display": "",
+    "ponderacion": null,
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 32,
+  "fields": {
+    "meta": 27,
+    "codigo": "MS-6",
+    "nombre": "Lactancia materna exclusiva al sexto mes de vida",
+    "descripcion": "",
+    "forma_calculo": "PORCENTAJE",
+    "formula_display": "",
+    "ponderacion": null,
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 33,
+  "fields": {
+    "meta": 28,
+    "codigo": "MS-7",
+    "nombre": "Cobertura efectiva de tratamiento en asma y EPOC",
+    "descripcion": "",
+    "forma_calculo": "PORCENTAJE",
+    "formula_display": "",
+    "ponderacion": null,
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.indicador",
+  "pk": 34,
+  "fields": {
+    "meta": 29,
+    "codigo": "MS-8",
+    "nombre": "Plan de trabajo en salud comunitaria",
+    "descripcion": "",
+    "forma_calculo": "PORCENTAJE",
+    "formula_display": "",
+    "ponderacion": null,
+    "orientacion": "MAYOR_MEJOR",
+    "vigente": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 1,
+  "fields": {
+    "indicador": 7,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Población femenina 20-64 inscrita validada FONASA",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "5226.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 2,
+  "fields": {
+    "indicador": 8,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Población masculina 20-64 inscrita validada FONASA",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "4800.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 3,
+  "fields": {
+    "indicador": 9,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Población 65+ inscrita validada FONASA",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "3200.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 4,
+  "fields": {
+    "indicador": 4,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Población total inscrita validada FONASA",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "29500.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 5,
+  "fields": {
+    "indicador": 6,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Familias estimadas (Población total / 3.3)",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "8939.39",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 6,
+  "fields": {
+    "indicador": 10,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Población infantil 12-23 meses bajo control",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "350.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 7,
+  "fields": {
+    "indicador": 11,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Población adolescentes 10-19 inscritos validados",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "2100.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 8,
+  "fields": {
+    "indicador": 18,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Población adolescentes 15-19 inscritos",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "2100.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 9,
+  "fields": {
+    "indicador": 19,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Población esperada por prevalencia DM2 (15+)",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "2280.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 10,
+  "fields": {
+    "indicador": 20,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Población esperada por prevalencia HTA (15+)",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "4200.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 11,
+  "fields": {
+    "indicador": 21,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Población total inscrita validada FONASA",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "29500.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 12,
+  "fields": {
+    "indicador": 22,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Población < 3 años inscrita validada",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "480.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 13,
+  "fields": {
+    "indicador": 26,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Población mujeres 25 a 64 años inscrita validada",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "5393.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 14,
+  "fields": {
+    "indicador": 29,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Población diabética estimada por prevalencia",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "2280.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 15,
+  "fields": {
+    "indicador": 31,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Población hipertensa estimada por prevalencia",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "4200.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 16,
+  "fields": {
+    "indicador": 25,
+    "tipo": "NUMERADOR",
+    "descripcion": "Recuperación de desarrollo psicomotor",
+    "origen": "REM",
+    "rem_hoja": "A03",
+    "rem_celda": "C13",
+    "valor_fijo": null,
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 17,
+  "fields": {
+    "indicador": 1,
+    "tipo": "NUMERADOR",
+    "descripcion": "CESFAM Santa Rosa autoevaluado con instrumento MAIS vigente",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "1.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 18,
+  "fields": {
+    "indicador": 2,
+    "tipo": "NUMERADOR",
+    "descripcion": "Establecimiento con horario de extensión operativo",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "1.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 19,
+  "fields": {
+    "indicador": 3,
+    "tipo": "NUMERADOR",
+    "descripcion": "Fármacos trazadores disponibles en stock crítico",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "20.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 20,
+  "fields": {
+    "indicador": 4,
+    "tipo": "NUMERADOR",
+    "descripcion": "Consultas médicas de morbilidad",
+    "origen": "REM",
+    "rem_hoja": "A02",
+    "rem_celda": "B11",
+    "valor_fijo": null,
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 21,
+  "fields": {
+    "indicador": 5,
+    "tipo": "NUMERADOR",
+    "descripcion": "Derivaciones a nivel secundario",
+    "origen": "REM",
+    "rem_hoja": "A02",
+    "rem_celda": "C11",
+    "valor_fijo": null,
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 22,
+  "fields": {
+    "indicador": 6,
+    "tipo": "NUMERADOR",
+    "descripcion": "Visitas domiciliarias integrales",
+    "origen": "REM",
+    "rem_hoja": "A01",
+    "rem_celda": "H12",
+    "valor_fijo": null,
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 23,
+  "fields": {
+    "indicador": 7,
+    "tipo": "NUMERADOR",
+    "descripcion": "Conteo EMPA mujeres de 20 a 64 años",
+    "origen": "REM",
+    "rem_hoja": "A02",
+    "rem_celda": "B11",
+    "valor_fijo": null,
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 24,
+  "fields": {
+    "indicador": 8,
+    "tipo": "NUMERADOR",
+    "descripcion": "EMP realizados a hombres 20-64",
+    "origen": "REM",
+    "rem_hoja": "A04",
+    "rem_celda": "D12",
+    "valor_fijo": null,
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 25,
+  "fields": {
+    "indicador": 9,
+    "tipo": "NUMERADOR",
+    "descripcion": "EMP realizados a personas 65+",
+    "origen": "REM",
+    "rem_hoja": "A28",
+    "rem_celda": "B13",
+    "valor_fijo": null,
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 26,
+  "fields": {
+    "indicador": 10,
+    "tipo": "NUMERADOR",
+    "descripcion": "Evaluación psicomotora niños 12-23 meses",
+    "origen": "REM",
+    "rem_hoja": "A03",
+    "rem_celda": "C13",
+    "valor_fijo": null,
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 27,
+  "fields": {
+    "indicador": 11,
+    "tipo": "NUMERADOR",
+    "descripcion": "Controles de salud integral adolescentes",
+    "origen": "REM",
+    "rem_hoja": "A05",
+    "rem_celda": "C11",
+    "valor_fijo": null,
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 28,
+  "fields": {
+    "indicador": 12,
+    "tipo": "NUMERADOR",
+    "descripcion": "Personas con trastornos mentales bajo control",
+    "origen": "REM",
+    "rem_hoja": "A09",
+    "rem_celda": "D12",
+    "valor_fijo": null,
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 29,
+  "fields": {
+    "indicador": 13,
+    "tipo": "NUMERADOR",
+    "descripcion": "Controles de atención en salud mental",
+    "origen": "REM",
+    "rem_hoja": "A09",
+    "rem_celda": "E12",
+    "valor_fijo": null,
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 30,
+  "fields": {
+    "indicador": 14,
+    "tipo": "NUMERADOR",
+    "descripcion": "Altas clínicas en salud mental",
+    "origen": "REM",
+    "rem_hoja": "A09",
+    "rem_celda": "F12",
+    "valor_fijo": null,
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 31,
+  "fields": {
+    "indicador": 15,
+    "tipo": "NUMERADOR",
+    "descripcion": "Garantías GES cumplidas en APS",
+    "origen": "REM",
+    "rem_hoja": "A02",
+    "rem_celda": "B11",
+    "valor_fijo": null,
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 32,
+  "fields": {
+    "indicador": 16,
+    "tipo": "NUMERADOR",
+    "descripcion": "Vacunación anti-influenza grupos objetivo",
+    "origen": "REM",
+    "rem_hoja": "A03",
+    "rem_celda": "C13",
+    "valor_fijo": null,
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 33,
+  "fields": {
+    "indicador": 17,
+    "tipo": "NUMERADOR",
+    "descripcion": "Ingreso precoz de embarazadas",
+    "origen": "REM",
+    "rem_hoja": "A01",
+    "rem_celda": "C12",
+    "valor_fijo": null,
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 34,
+  "fields": {
+    "indicador": 18,
+    "tipo": "NUMERADOR",
+    "descripcion": "Adolescentes con método de regulación fertilidad",
+    "origen": "REM",
+    "rem_hoja": "A05",
+    "rem_celda": "C11",
+    "valor_fijo": null,
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 35,
+  "fields": {
+    "indicador": 19,
+    "tipo": "NUMERADOR",
+    "descripcion": "Personas 15+ con DM2 bajo control",
+    "origen": "REM",
+    "rem_hoja": "A09",
+    "rem_celda": "D12",
+    "valor_fijo": null,
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 36,
+  "fields": {
+    "indicador": 20,
+    "tipo": "NUMERADOR",
+    "descripcion": "Personas 15+ con HTA bajo control",
+    "origen": "REM",
+    "rem_hoja": "A09",
+    "rem_celda": "E12",
+    "valor_fijo": null,
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 37,
+  "fields": {
+    "indicador": 21,
+    "tipo": "NUMERADOR",
+    "descripcion": "Utilización de servicios de salud",
+    "origen": "REM",
+    "rem_hoja": "A04",
+    "rem_celda": "B12",
+    "valor_fijo": null,
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 38,
+  "fields": {
+    "indicador": 22,
+    "tipo": "NUMERADOR",
+    "descripcion": "Niños menores de 3 años libres de caries",
+    "origen": "REM",
+    "rem_hoja": "A28",
+    "rem_celda": "B13",
+    "valor_fijo": null,
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 39,
+  "fields": {
+    "indicador": 23,
+    "tipo": "NUMERADOR",
+    "descripcion": "Normalidad nutricional menores de 2 años",
+    "origen": "REM",
+    "rem_hoja": "A03",
+    "rem_celda": "C13",
+    "valor_fijo": null,
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 40,
+  "fields": {
+    "indicador": 24,
+    "tipo": "NUMERADOR",
+    "descripcion": "Hospitalizaciones evitables por condiciones APS",
+    "origen": "REM",
+    "rem_hoja": "A06",
+    "rem_celda": "C12",
+    "valor_fijo": null,
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 41,
+  "fields": {
+    "indicador": 26,
+    "tipo": "NUMERADOR",
+    "descripcion": "Cobertura de Papanicolaou (PAP)",
+    "origen": "REM",
+    "rem_hoja": "A01",
+    "rem_celda": "H12",
+    "valor_fijo": null,
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 42,
+  "fields": {
+    "indicador": 27,
+    "tipo": "NUMERADOR",
+    "descripcion": "Control odontológico de riesgo",
+    "origen": "REM",
+    "rem_hoja": "A28",
+    "rem_celda": "B13",
+    "valor_fijo": null,
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 43,
+  "fields": {
+    "indicador": 28,
+    "tipo": "NUMERADOR",
+    "descripcion": "Niños y niñas de 6 años libres de caries",
+    "origen": "REM",
+    "rem_hoja": "A28",
+    "rem_celda": "B13",
+    "valor_fijo": null,
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 44,
+  "fields": {
+    "indicador": 29,
+    "tipo": "NUMERADOR",
+    "descripcion": "Compensación efectiva personas con diabetes",
+    "origen": "REM",
+    "rem_hoja": "A29",
+    "rem_celda": "B13",
+    "valor_fijo": null,
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 45,
+  "fields": {
+    "indicador": 30,
+    "tipo": "NUMERADOR",
+    "descripcion": "Evaluación de pie diabético",
+    "origen": "REM",
+    "rem_hoja": "A29",
+    "rem_celda": "C13",
+    "valor_fijo": null,
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 46,
+  "fields": {
+    "indicador": 31,
+    "tipo": "NUMERADOR",
+    "descripcion": "Compensación personas hipertensas",
+    "origen": "REM",
+    "rem_hoja": "A29",
+    "rem_celda": "B13",
+    "valor_fijo": null,
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 47,
+  "fields": {
+    "indicador": 32,
+    "tipo": "NUMERADOR",
+    "descripcion": "Lactancia materna exclusiva al 6to mes",
+    "origen": "REM",
+    "rem_hoja": "A03",
+    "rem_celda": "C13",
+    "valor_fijo": null,
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 48,
+  "fields": {
+    "indicador": 33,
+    "tipo": "NUMERADOR",
+    "descripcion": "Cobertura efectiva tratamiento asma y EPOC",
+    "origen": "REM",
+    "rem_hoja": "A06",
+    "rem_celda": "C12",
+    "valor_fijo": null,
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 49,
+  "fields": {
+    "indicador": 34,
+    "tipo": "NUMERADOR",
+    "descripcion": "Actividades de salud comunitaria ejecutadas según plan",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "12.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 52,
+  "fields": {
+    "indicador": 1,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Total establecimientos de salud (CESFAM Santa Rosa)",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "1.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 53,
+  "fields": {
+    "indicador": 2,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Total establecimientos de salud",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "1.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 54,
+  "fields": {
+    "indicador": 3,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Canasta oficial de fármacos trazadores en APS",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "20.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 55,
+  "fields": {
+    "indicador": 5,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Total controles y consultas médicas en APS",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "12500.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 56,
+  "fields": {
+    "indicador": 12,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Población estimada con trastornos de salud mental (prevalencia 7%)",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "2065.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 57,
+  "fields": {
+    "indicador": 13,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Población bajo control programa de salud mental",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "850.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 58,
+  "fields": {
+    "indicador": 14,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Población bajo control programa de salud mental",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "850.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 59,
+  "fields": {
+    "indicador": 15,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Total garantías GES de ejecución en APS vigiladas",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "2300.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 60,
+  "fields": {
+    "indicador": 16,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Población objetivo campaña de vacunación anti-influenza",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "4800.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 61,
+  "fields": {
+    "indicador": 17,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Total embarazadas ingresadas a control prenatal",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "180.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 62,
+  "fields": {
+    "indicador": 23,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Total niños menores de 2 años bajo control nutricional",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "520.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 63,
+  "fields": {
+    "indicador": 24,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Población total inscrita validada FONASA",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "29500.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 64,
+  "fields": {
+    "indicador": 25,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Total niños con déficit psicomotor bajo intervención",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "95.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 65,
+  "fields": {
+    "indicador": 27,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Población con riesgo odontológico bajo control",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "1450.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 66,
+  "fields": {
+    "indicador": 28,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Total niños de 6 años examinados en salud bucal",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "290.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 67,
+  "fields": {
+    "indicador": 30,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Población diabética bajo control evaluada en pie",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "2280.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 68,
+  "fields": {
+    "indicador": 32,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Total lactantes bajo control al sexto mes de vida",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "260.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 69,
+  "fields": {
+    "indicador": 33,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Pacientes bajo control en programa respiratorio (Asma/EPOC)",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "1150.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.componentedato",
+  "pk": 70,
+  "fields": {
+    "indicador": 34,
+    "tipo": "DENOMINADOR",
+    "descripcion": "Total actividades programadas en plan de salud comunitaria",
+    "origen": "VALOR_FIJO",
+    "rem_hoja": "",
+    "rem_celda": "",
+    "valor_fijo": "12.00",
+    "activo": true
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 1,
+  "fields": {
+    "indicador": 1,
+    "anio": 2026,
+    "valor": "100.00",
+    "comentario": "Meta nacional IAAPS 2026"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 2,
+  "fields": {
+    "indicador": 2,
+    "anio": 2026,
+    "valor": "100.00",
+    "comentario": "Meta nacional IAAPS 2026"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 3,
+  "fields": {
+    "indicador": 3,
+    "anio": 2026,
+    "valor": "100.00",
+    "comentario": "Meta nacional IAAPS 2026"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 4,
+  "fields": {
+    "indicador": 4,
+    "anio": 2026,
+    "valor": "1.00",
+    "comentario": "Meta nacional IAAPS 2026"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 5,
+  "fields": {
+    "indicador": 5,
+    "anio": 2026,
+    "valor": "10.00",
+    "comentario": "Meta nacional IAAPS 2026"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 6,
+  "fields": {
+    "indicador": 6,
+    "anio": 2026,
+    "valor": "0.22",
+    "comentario": "Meta nacional IAAPS 2026"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 7,
+  "fields": {
+    "indicador": 7,
+    "anio": 2026,
+    "valor": "28.50",
+    "comentario": "Parametrizado para el año 2026"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 8,
+  "fields": {
+    "indicador": 8,
+    "anio": 2026,
+    "valor": "30.00",
+    "comentario": "Meta nacional IAAPS 2026"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 9,
+  "fields": {
+    "indicador": 9,
+    "anio": 2026,
+    "valor": "55.00",
+    "comentario": "Meta nacional IAAPS 2026"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 10,
+  "fields": {
+    "indicador": 10,
+    "anio": 2026,
+    "valor": "95.00",
+    "comentario": "Meta nacional IAAPS 2026"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 11,
+  "fields": {
+    "indicador": 11,
+    "anio": 2026,
+    "valor": "25.00",
+    "comentario": "Meta nacional IAAPS 2026"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 12,
+  "fields": {
+    "indicador": 12,
+    "anio": 2026,
+    "valor": "20.00",
+    "comentario": "Meta nacional IAAPS 2026"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 13,
+  "fields": {
+    "indicador": 13,
+    "anio": 2026,
+    "valor": "6.50",
+    "comentario": "Meta nacional IAAPS 2026"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 14,
+  "fields": {
+    "indicador": 14,
+    "anio": 2026,
+    "valor": "14.00",
+    "comentario": "Meta nacional IAAPS 2026"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 15,
+  "fields": {
+    "indicador": 16,
+    "anio": 2026,
+    "valor": "85.00",
+    "comentario": "Meta nacional IAAPS 2026"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 16,
+  "fields": {
+    "indicador": 17,
+    "anio": 2026,
+    "valor": "90.00",
+    "comentario": "Meta nacional IAAPS 2026"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 17,
+  "fields": {
+    "indicador": 18,
+    "anio": 2026,
+    "valor": "25.00",
+    "comentario": "Meta nacional IAAPS 2026"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 18,
+  "fields": {
+    "indicador": 19,
+    "anio": 2026,
+    "valor": "63.00",
+    "comentario": "Meta nacional IAAPS 2026"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 19,
+  "fields": {
+    "indicador": 20,
+    "anio": 2026,
+    "valor": "62.00",
+    "comentario": "Meta nacional IAAPS 2026"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 20,
+  "fields": {
+    "indicador": 22,
+    "anio": 2026,
+    "valor": "60.00",
+    "comentario": "Meta nacional IAAPS 2026"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 21,
+  "fields": {
+    "indicador": 23,
+    "anio": 2026,
+    "valor": "65.00",
+    "comentario": "Meta nacional IAAPS 2026"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 22,
+  "fields": {
+    "indicador": 25,
+    "anio": 2026,
+    "valor": "100.00",
+    "comentario": "Parametrizado para el año 2026"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 23,
+  "fields": {
+    "indicador": 30,
+    "anio": 2026,
+    "valor": "90.00",
+    "comentario": "Meta comunal 2026"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 25,
+  "fields": {
+    "indicador": 1,
+    "anio": 2025,
+    "valor": "100.00",
+    "comentario": "Meta ministerial / comunal base 2025 (Meta nacional IAAPS 2026)"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 26,
+  "fields": {
+    "indicador": 2,
+    "anio": 2025,
+    "valor": "100.00",
+    "comentario": "Meta ministerial / comunal base 2025 (Meta nacional IAAPS 2026)"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 27,
+  "fields": {
+    "indicador": 3,
+    "anio": 2025,
+    "valor": "100.00",
+    "comentario": "Meta ministerial / comunal base 2025 (Meta nacional IAAPS 2026)"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 28,
+  "fields": {
+    "indicador": 4,
+    "anio": 2025,
+    "valor": "1.00",
+    "comentario": "Meta ministerial / comunal base 2025 (Meta nacional IAAPS 2026)"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 29,
+  "fields": {
+    "indicador": 5,
+    "anio": 2025,
+    "valor": "10.00",
+    "comentario": "Meta ministerial / comunal base 2025 (Meta nacional IAAPS 2026)"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 30,
+  "fields": {
+    "indicador": 6,
+    "anio": 2025,
+    "valor": "0.22",
+    "comentario": "Meta ministerial / comunal base 2025 (Meta nacional IAAPS 2026)"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 31,
+  "fields": {
+    "indicador": 8,
+    "anio": 2025,
+    "valor": "30.00",
+    "comentario": "Meta ministerial / comunal base 2025 (Meta nacional IAAPS 2026)"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 32,
+  "fields": {
+    "indicador": 9,
+    "anio": 2025,
+    "valor": "55.00",
+    "comentario": "Meta ministerial / comunal base 2025 (Meta nacional IAAPS 2026)"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 33,
+  "fields": {
+    "indicador": 10,
+    "anio": 2025,
+    "valor": "95.00",
+    "comentario": "Meta ministerial / comunal base 2025 (Meta nacional IAAPS 2026)"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 34,
+  "fields": {
+    "indicador": 11,
+    "anio": 2025,
+    "valor": "25.00",
+    "comentario": "Meta ministerial / comunal base 2025 (Meta nacional IAAPS 2026)"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 35,
+  "fields": {
+    "indicador": 12,
+    "anio": 2025,
+    "valor": "20.00",
+    "comentario": "Meta ministerial / comunal base 2025 (Meta nacional IAAPS 2026)"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 36,
+  "fields": {
+    "indicador": 13,
+    "anio": 2025,
+    "valor": "6.50",
+    "comentario": "Meta ministerial / comunal base 2025 (Meta nacional IAAPS 2026)"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 37,
+  "fields": {
+    "indicador": 14,
+    "anio": 2025,
+    "valor": "14.00",
+    "comentario": "Meta ministerial / comunal base 2025 (Meta nacional IAAPS 2026)"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 38,
+  "fields": {
+    "indicador": 16,
+    "anio": 2025,
+    "valor": "85.00",
+    "comentario": "Meta ministerial / comunal base 2025 (Meta nacional IAAPS 2026)"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 39,
+  "fields": {
+    "indicador": 17,
+    "anio": 2025,
+    "valor": "90.00",
+    "comentario": "Meta ministerial / comunal base 2025 (Meta nacional IAAPS 2026)"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 40,
+  "fields": {
+    "indicador": 18,
+    "anio": 2025,
+    "valor": "25.00",
+    "comentario": "Meta ministerial / comunal base 2025 (Meta nacional IAAPS 2026)"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 41,
+  "fields": {
+    "indicador": 19,
+    "anio": 2025,
+    "valor": "63.00",
+    "comentario": "Meta ministerial / comunal base 2025 (Meta nacional IAAPS 2026)"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 42,
+  "fields": {
+    "indicador": 20,
+    "anio": 2025,
+    "valor": "62.00",
+    "comentario": "Meta ministerial / comunal base 2025 (Meta nacional IAAPS 2026)"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 43,
+  "fields": {
+    "indicador": 22,
+    "anio": 2025,
+    "valor": "60.00",
+    "comentario": "Meta ministerial / comunal base 2025 (Meta nacional IAAPS 2026)"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 44,
+  "fields": {
+    "indicador": 23,
+    "anio": 2025,
+    "valor": "65.00",
+    "comentario": "Meta ministerial / comunal base 2025 (Meta nacional IAAPS 2026)"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 45,
+  "fields": {
+    "indicador": 30,
+    "anio": 2025,
+    "valor": "90.00",
+    "comentario": "Meta ministerial / comunal base 2025 (Meta comunal 2026)"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 46,
+  "fields": {
+    "indicador": 25,
+    "anio": 2025,
+    "valor": "100.00",
+    "comentario": "Meta ministerial / comunal base 2025 (Parametrizado para el año 2026)"
+  }
+},
+{
+  "model": "param_manager.metavalor",
+  "pk": 47,
+  "fields": {
+    "indicador": 7,
+    "anio": 2025,
+    "valor": "28.50",
+    "comentario": "Meta ministerial / comunal base 2025 (Parametrizado para el año 2026)"
+  }
+},
+{
+  "model": "param_manager.poblacionanual",
+  "pk": 1,
+  "fields": {
+    "anio": 2026,
+    "poblacion_total": "29500.00",
+    "mujeres_20_64": "5226.00",
+    "hombres_20_64": "4800.00",
+    "adultos_mayores_65": "3200.00",
+    "mujeres_25_64_pap": "5393.00",
+    "ninos_12_23_meses": "350.00",
+    "adolescentes_10_19": "2100.00",
+    "prevalencia_dm2": "2280.00",
+    "prevalencia_hta": "4200.00",
+    "ninos_menores_3_caries": "480.00",
+    "actualizado_en": "2026-12-17T21:35:22.385Z"
+  }
+},
+{
+  "model": "param_manager.poblacionanual",
+  "pk": 2,
+  "fields": {
+    "anio": 2025,
+    "poblacion_total": "28500.00",
+    "mujeres_20_64": "5226.00",
+    "hombres_20_64": "4800.00",
+    "adultos_mayores_65": "3200.00",
+    "mujeres_25_64_pap": "5393.00",
+    "ninos_12_23_meses": "350.00",
+    "adolescentes_10_19": "2100.00",
+    "prevalencia_dm2": "2280.00",
+    "prevalencia_hta": "4200.00",
+    "ninos_menores_3_caries": "480.00",
+    "actualizado_en": "2026-11-27T02:34:20.656Z"
+  }
+}
+]
